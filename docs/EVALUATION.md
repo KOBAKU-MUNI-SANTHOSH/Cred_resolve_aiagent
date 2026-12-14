@@ -42,6 +42,8 @@ An additional policy review tightened opt-out detection so ordinary questions su
 
 The first deployed Gemini reply offered 1 pm although the live calendar has only 10 am, 11 am, 2 pm and 4 pm slots. A server guard now removes sentences offering unavailable times and directs the prospect to the actual booking panel. The alternative Flash-Lite 3.1 also answered a competitor question without calling retrieval and invented unverified product details; a source guard replaces such unsupported product claims with a conservative cited knowledge-base response. These are observed production or live-model defects with narrow regression coverage, not a claim of general hallucination elimination.
 
+The first two-model 3.1 run completed 10/12 workflows. In one discount case it refused the discount but omitted the required `get_commercial_terms` lookup. In the returning-prospect case the source guard replaced a memory answer with a generic product description. The server now calls commercial terms when that lookup is missed and uses saved structured facts to answer direct memory questions. The original run remains archived as `results/model-benchmark-before-guards.json`; the final repeat is recorded separately.
+
 ## Monitoring and feedback
 
 Each conversation records tool activity, source IDs, prompt version, intent, sentiment, stage and qualification score. Every model attempt records timing, tokens and failure state. Escalations and blocked outputs enter the review queue. The operator marks correctness and leaves a note; those labels and transcripts are inputs to a subsequent regression-case update. Prompt versions live in source control. There is no claim of autonomous model fine-tuning or self-improvement.

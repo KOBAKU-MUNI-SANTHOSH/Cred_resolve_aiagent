@@ -435,6 +435,44 @@ export async function converse(
         );
       final = answer;
     }
+    // These two answers have an authoritative local source even if the model
+    // omitted the corresponding tool or forgot the saved conversation facts.
+    if (
+      /\b(?:price|pricing|cost|fee|quote|discount)\b/i.test(text) &&
+      !tools.some((item) => item.name === "get_commercial_terms")
+    ) {
+      const terms = await executeTool(
+        "get_commercial_terms",
+        {},
+        leadId,
+        store,
+      );
+      tools.push({ name: "get_commercial_terms", input: {}, result: terms });
+      await audit(
+        "commercial_guard",
+        "Applied quote-only terms after model omitted commercial lookup",
+        leadId,
+        {},
+        store,
+      );
+      final.reply =
+        "Pricing requires a custom quote for your scope. I cannot approve a discount or promise a free pilot. I can arrange a discovery session and route a commercial proposal request to a specialist for approval.";
+      final.objections = [...new Set([...final.objections, "Commercial pricing"])];
+      final.next_step = "Scope discovery and request an approved custom quote";
+    }
+    if (
+      /\b(?:what (?:portfolio|challenge)|what .* (?:portfolio|challenge|mention)|do you remember|recap)\b/i.test(
+        text,
+      ) &&
+      (lead.facts.portfolio || lead.facts.challenge)
+    ) {
+      const remembered = [
+        lead.facts.portfolio && `a portfolio of ${lead.facts.portfolio}`,
+        lead.facts.challenge && `the challenge of ${lead.facts.challenge}`,
+      ].filter(Boolean);
+      final.reply = `Earlier you mentioned ${remembered.join(" and ")}. Is that still accurate?`;
+      final.source_ids = [];
+    }
     // Some models answer from prior knowledge without calling retrieval. Replace
     // those product claims with a conservative statement from the stored source.
     if (
