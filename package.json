@@ -6,10 +6,13 @@
     "dev": "next dev --hostname 0.0.0.0",
     "build": "next build",
     "start": "next start --hostname 0.0.0.0",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
+    "format": "prettier --write src scripts tests docs README.md",
     "test": "tsx --test tests/*.test.ts",
     "seed": "tsx --env-file-if-exists=.env.local scripts/seed.ts",
     "evaluate": "tsx --env-file-if-exists=.env.local scripts/evaluate.ts",
+    "evaluate:postgres": "tsx --env-file-if-exists=.env.local scripts/evaluate-postgres.ts",
+    "sample-report": "tsx scripts/sample-report.ts",
     "benchmark": "tsx --env-file-if-exists=.env.local scripts/benchmark.ts"
   },
   "dependencies": {
@@ -27,8 +30,11 @@
     "@types/papaparse": "^5.3.16",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
+    "prettier": "^3.7.4",
     "tsx": "^4.21.0",
     "typescript": "^5.9.3"
   },
-  "engines": { "node": ">=22.0.0" }
+  "engines": {
+    "node": ">=22.0.0"
+  }
 }

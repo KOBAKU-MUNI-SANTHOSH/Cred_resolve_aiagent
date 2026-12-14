@@ -1,0 +1,6 @@
+name,email,company,segment,consent,preferred_channel
+Priya Sen,priya@demo.example,Example Finance,NBFC,true,email_simulator
+Dev Patel,dev@demo.example,Sample Fintech,Fintech,true,whatsapp_simulator
+Ananya Rao,ananya@northstar.example,Northstar Finance,NBFC,true,email_simulator
+Missing Email,,Example Bank,Bank,true,email_simulator
+No Consent,noconsent@demo.example,Example ARC,ARC,false,email_simulator

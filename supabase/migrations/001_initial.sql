@@ -57,6 +57,8 @@ create table if not exists public.reviews (
 );
 create index if not exists messages_lead on public.messages(lead_id,created_at);
 create index if not exists due_followups on public.followups(status,due_at);
+grant usage on schema public to service_role;
+grant select,insert,update,delete on public.leads,public.messages,public.bookings,public.followups,public.knowledge,public.events,public.llm_calls,public.reports,public.reviews to service_role;
 
 -- Default-deny RLS; only the server's service-role key may access these tables.
 alter table public.leads enable row level security;
@@ -123,9 +125,12 @@ create or replace function public.deliver_followup(p_id text,p_content text,p_mo
 returns jsonb language plpgsql security invoker set search_path=public as $$
 declare f followups; l leads; why text;
 begin
+  select * into f from followups where id=p_id;
+  if not found then return jsonb_build_object('delivered',false,'reason','Job not found'); end if;
+  -- Use the same lead-then-job lock order as stop_lead to avoid deadlocks.
+  select * into l from leads where id=f.lead_id for update;
   select * into f from followups where id=p_id for update;
   if not found or f.status<>'processing' then return jsonb_build_object('delivered',false,'reason','Job not claimed or already completed'); end if;
-  select * into l from leads where id=f.lead_id for update;
   if not l.consent then why:='No consent or opted out';
   elsif l.stage in ('Opted out','Lost','Escalated','Demo booked') then why:='Lead is no longer eligible';
   elsif exists(select 1 from followups where lead_id=l.id and status='delivered' and delivered_at>p_now-interval '1 day') then why:='Daily frequency cap';
