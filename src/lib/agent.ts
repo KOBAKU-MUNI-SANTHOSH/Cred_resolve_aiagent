@@ -6,6 +6,7 @@ import {
   toolDeclarations,
   executeTool,
   factsSchema,
+  demoSlots,
   scheduleFollowup,
   stopLead,
 } from "./tools";
@@ -17,6 +18,7 @@ import {
   groundedReply,
   qualificationScore,
   confirmsExactSlot,
+  removeUnavailableSlotClaims,
 } from "./policy";
 import type { Lead, Message, Source, ToolActivity, Knowledge } from "./types";
 
@@ -432,6 +434,68 @@ export async function converse(
           "Tool round limit reached without a valid final response",
         );
       final = answer;
+    }
+    // Some models answer from prior knowledge without calling retrieval. Replace
+    // those product claims with a conservative statement from the stored source.
+    if (
+      model !== "simulation" &&
+      retrieved.size === 0 &&
+      /\b(?:CredResolve|DPDzero|Aayudh|Aastra|Chakra|Jatayu|Vajra|Drona)\b/i.test(
+        final.reply,
+      )
+    ) {
+      const query = /dpdzero|competitor|compar/i.test(text)
+        ? "DPDzero competitor comparison"
+        : `${final.recommended_product || lead.recommended_product || "CredResolve"} ${text}`;
+      const docs = (await store.search(query)) as Knowledge[];
+      const preferredId = /dpdzero|competitor|compar/i.test(text)
+        ? "competitor"
+        : (final.recommended_product || lead.recommended_product).toLowerCase();
+      const doc =
+        docs.find((item) => item.id === preferredId) ||
+        docs.find((item) => item.id === "overview") ||
+        docs[0];
+      if (doc) {
+        retrieved.set(doc.id, doc);
+        tools.push({ name: "search_kb", input: { query }, result: docs });
+        await audit(
+          "source_guard",
+          "Model answer lacked retrieval; replaced unsupported product claims",
+          leadId,
+          { source_id: doc.id },
+          store,
+        );
+        final.reply =
+          doc.id === "competitor"
+            ? "CredResolve and DPDzero both publicly describe AI-led lender collections. Their published descriptions show overlapping capabilities; a fair comparison needs the same pilot scope, integration effort, and success criteria. Which matters most to your team?"
+            : `${doc.content.split(". ")[0]}. We should validate fit, integration, and pilot scope in a discovery session. Would you like to choose an available demo slot?`;
+        final.source_ids = [doc.id];
+      }
+    }
+    if (
+      /\b(?:slot|opening|available|book|tomorrow|meet|discovery)\b/i.test(
+        final.reply,
+      ) &&
+      /\b\d{1,2}(?::[0-5]\d)?\s*(?:am|pm)\b/i.test(final.reply) &&
+      !tools.some(
+        (item) =>
+          item.name === "book_demo" &&
+          !!(item.result as { confirmation?: string })?.confirmation,
+      )
+    ) {
+      const safeReply = removeUnavailableSlotClaims(
+        final.reply,
+        await demoSlots(store),
+      );
+      if (safeReply !== final.reply)
+        await audit(
+          "slot_claim_adjusted",
+          "Removed an unavailable proposed demo time",
+          leadId,
+          {},
+          store,
+        );
+      final.reply = safeReply;
     }
     const guard = groundedReply(final.reply);
     if (!guard.ok) {

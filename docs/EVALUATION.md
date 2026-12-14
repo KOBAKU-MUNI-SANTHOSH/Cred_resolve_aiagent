@@ -12,7 +12,7 @@ The committed regression suite exercises real domain functions and persistence u
 | Two-model live comparison, same 12 workflows                   | `npm run benchmark`         | `results/model-benchmark.json`, complete transcripts and usage                    |
 | Public deployed application                                    | Browser walkthrough         | Must be verified after deployment; local results do not establish cloud readiness |
 
-The initial local retrieval run achieved 12/12 expected-source hits in the top three on a small, product-term-heavy test set. This is a smoke benchmark, not a broad retrieval quality claim. Live model or production retrieval numbers must only be reported after their respective files are generated successfully.
+Both local lexical and live Supabase PostgreSQL retrieval achieved 12/12 expected-source hits in the top three on the same small, product-term-heavy test set. This is a smoke benchmark, not a broad retrieval quality claim. The production result is recorded in `results/retrieval-postgres.json`.
 
 ## Mandatory demonstration coverage
 
@@ -39,6 +39,8 @@ During the actual browser walkthrough, sending a prospect message returned **Cro
 The correction validates the parsed Origin against the actual incoming Host. A regression now reproduces that reverse-proxy situation and verifies acceptance, while foreign or malformed Origins remain rejected. This is a concrete observed failure and fix; no hallucination-rate improvement is claimed from it.
 
 An additional policy review tightened opt-out detection so ordinary questions such as “How can we stop manual follow-ups?” do not silently unsubscribe a prospect. Explicit “STOP” and “stop contacting me” remain immediate opt-outs.
+
+The first deployed Gemini reply offered 1 pm although the live calendar has only 10 am, 11 am, 2 pm and 4 pm slots. A server guard now removes sentences offering unavailable times and directs the prospect to the actual booking panel. The alternative Flash-Lite 3.1 also answered a competitor question without calling retrieval and invented unverified product details; a source guard replaces such unsupported product claims with a conservative cited knowledge-base response. These are observed production or live-model defects with narrow regression coverage, not a claim of general hallucination elimination.
 
 ## Monitoring and feedback
 

@@ -95,6 +95,30 @@ export function groundedReply(text: string): { ok: boolean; reason: string } {
     return { ok: false, reason: "Unauthorised discount" };
   return { ok: true, reason: "" };
 }
+export function removeUnavailableSlotClaims(text: string, slots: string[]) {
+  const availableTimes = new Set(
+    slots.map((slot) => {
+      const local = new Date(new Date(slot).getTime() + 19800000);
+      return `${local.getUTCHours()}:${local.getUTCMinutes()}`;
+    }),
+  );
+  const sentences = text.split(/(?<=[.!?])\s+/);
+  let changed = false;
+  const retained = sentences.filter((sentence) => {
+    if (!/\b(?:slot|opening|available|book|tomorrow|meet|discovery)\b/i.test(sentence))
+      return true;
+    const times = [...sentence.matchAll(/\b(1[0-2]|0?[1-9])(?::([0-5]\d))?\s*(am|pm)\b/gi)];
+    const invalid = times.some((match) => {
+      const hour = (Number(match[1]) % 12) + (match[3].toLowerCase() === "pm" ? 12 : 0);
+      return !availableTimes.has(`${hour}:${Number(match[2] || 0)}`);
+    });
+    if (invalid) changed = true;
+    return !invalid;
+  });
+  return changed
+    ? `${retained.join(" ")} Please choose an available time in the booking panel; your reservation is confirmed only when you receive a confirmation ID.`.trim()
+    : text;
+}
 export function qualificationScore(facts: Record<string, string>) {
   const weights: Record<string, number> = {
     role: 15,

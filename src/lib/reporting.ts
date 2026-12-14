@@ -135,7 +135,7 @@ export async function generateReport(
   const previous = (await store.all<Report>("reports"))
     .filter((r) => r.created_at < now.toISOString())
     .sort((a, b) => b.created_at.localeCompare(a.created_at))[0];
-  let narrative = `This synthetic prospect dataset contains ${data.total_leads} leads and ${data.booked_demos} confirmed discovery bookings. ${data.qualified_leads} leads meet the qualification threshold. These are demo outcomes, not revenue or recovered debt.`;
+  let narrative = `This synthetic prospect dataset contains ${data.total_leads} leads and ${data.booked_demos} confirmed discovery ${data.booked_demos === 1 ? "booking" : "bookings"}. ${data.qualified_leads} leads meet the qualification threshold. These are demo outcomes, not revenue or recovered debt.`;
   let recommendations: Report["recommendations"] = [
     {
       text: "Prioritise qualified prospects with unresolved objections for a scoped discovery conversation.",

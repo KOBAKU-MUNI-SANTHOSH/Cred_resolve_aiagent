@@ -15,17 +15,17 @@ Local development without `DEMO_PASSWORD` permits local operator access. A publi
 1. Create a Free organisation and a project named `credresolve-sales-demo`. The account owner must enter and retain the database password.
 2. Keep the Data API enabled. Anonymous access is not needed.
 3. Execute `supabase/migrations/001_initial.sql` in the SQL editor. It is safe to rerun the initial migration on this prototype schema.
-4. Save the project URL and legacy service-role API key into `.env.local` as `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`. Use the server-side secret key only; never a `NEXT_PUBLIC_` variable.
+4. Save the project URL and backend secret API key into `.env.local` as `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`. The historical variable name also accepts the modern `sb_secret_` key. Use a server-side key only; never a `NEXT_PUBLIC_` variable.
 5. Run `npm run seed`. Existing lead, message and follow-up IDs are preserved; the curated knowledge documents refresh.
 6. Run `npm run evaluate:postgres` to validate the twelve production retrieval questions.
 
 ## Vercel Hobby
 
 1. Install/connect Vercel's GitHub app for **only** `KOBAKU-MUNI-SANTHOSH/Cred_resolve_aiagent` if possible. This requires account-owner approval.
-2. Import that existing repository, select the personal Hobby team, framework Next.js, project name `credresolve-sales-agent`, Node.js 24, and the default build command `npm run build`.
+2. Import that existing repository, select the personal Hobby team, framework Next.js, project name `cred-resolve-aiagent`, and the default build command `npm run build`.
 3. Set production environment variables from `.env.local`: `GEMINI_API_KEY`, both model IDs, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `DEMO_PASSWORD`, `SESSION_SECRET`, `SCHEDULER_TOKEN`, `GEMINI_BILLING_TIER=free` only if the key actually uses the free API tier, and `ALLOW_SIMULATION=false`.
 4. Generate independent random session and scheduler secrets; retain the operator password privately for the evaluator. Do not commit credentials.
-5. Deploy, open the public URL, log in and verify `/api/health`, lead intake, a real Gemini response, sources and an actual booking record.
+5. Deploy, open https://cred-resolve-aiagent.vercel.app/, log in and verify `/api/health`, lead intake, a real Gemini response, sources and an actual booking record.
 6. Verify persistence across a redeploy before claiming the deployment complete. GitHub pushes should trigger subsequent deployments; keep the previous working deployment available for rollback.
 
 ## Autonomous worker

@@ -9,7 +9,7 @@ export type FaultMode = "none" | "primary" | "all";
 export const primaryModel = () =>
   process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 export const fallbackModel = () =>
-  process.env.GEMINI_FALLBACK_MODEL || "gemini-3.6-flash";
+  process.env.GEMINI_FALLBACK_MODEL || "gemini-3.1-flash-lite";
 const lastRequest = new Map<string, number>();
 export function modelPrice(model: string) {
   if (model.includes("3.5-flash-lite")) return { input: 0.3, output: 2.5 };

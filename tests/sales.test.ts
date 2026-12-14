@@ -18,6 +18,7 @@ import {
   isWithinHours,
   hasContradiction,
   confirmsExactSlot,
+  removeUnavailableSlotClaims,
 } from "../src/lib/policy";
 import {
   metrics,
@@ -45,6 +46,20 @@ test("chat booking confirmation must identify the actual day and time", () => {
   assert.equal(
     confirmsExactSlot("Can you list tomorrow's slots?", slot, now),
     false,
+  );
+});
+test("model prose cannot offer an unavailable calendar time", () => {
+  const slots = ["2026-12-15T04:30:00.000Z", "2026-12-15T08:30:00.000Z"];
+  const answer = removeUnavailableSlotClaims(
+    "Aastra may fit this workflow. We have openings tomorrow at 10:00 AM or 1:00 PM IST. Would either work?",
+    slots,
+  );
+  assert.match(answer, /Aastra may fit/);
+  assert.doesNotMatch(answer, /1:00 PM/);
+  assert.match(answer, /booking panel/);
+  assert.equal(
+    removeUnavailableSlotClaims("Tomorrow at 10:00 AM is available.", slots),
+    "Tomorrow at 10:00 AM is available.",
   );
 });
 function store() {

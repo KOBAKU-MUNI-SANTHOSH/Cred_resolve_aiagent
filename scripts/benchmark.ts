@@ -90,7 +90,7 @@ async function main() {
   const models = [
     ...new Set([
       process.env.GEMINI_MODEL || "gemini-3.5-flash-lite",
-      process.env.GEMINI_FALLBACK_MODEL || "gemini-3.6-flash",
+      process.env.GEMINI_FALLBACK_MODEL || "gemini-3.1-flash-lite",
     ]),
   ];
   const original = {

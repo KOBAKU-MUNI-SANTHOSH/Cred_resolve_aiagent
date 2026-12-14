@@ -1,0 +1,107 @@
+{
+  "generated_at": "2026-12-14T11:09:37.030Z",
+  "method": "Live Supabase PostgreSQL full-text + tag retrieval",
+  "sample_size": 12,
+  "recall_at_3": 1,
+  "results": [
+    {
+      "query": "Who does CredResolve serve banks NBFC lenders",
+      "expected": "overview",
+      "retrieved": [
+        "overview"
+      ],
+      "passed": true
+    },
+    {
+      "query": "Aayudh segmentation strategy",
+      "expected": "aayudh",
+      "retrieved": [
+        "aayudh"
+      ],
+      "passed": true
+    },
+    {
+      "query": "Aastra playbook channel workflow",
+      "expected": "aastra",
+      "retrieved": [
+        "aastra"
+      ],
+      "passed": true
+    },
+    {
+      "query": "Chakra voice calling coverage",
+      "expected": "chakra",
+      "retrieved": [
+        "chakra"
+      ],
+      "passed": true
+    },
+    {
+      "query": "Jatayu field geo visit tracking",
+      "expected": "jatayu",
+      "retrieved": [
+        "jatayu"
+      ],
+      "passed": true
+    },
+    {
+      "query": "Vajra legal litigation",
+      "expected": "vajra",
+      "retrieved": [
+        "vajra"
+      ],
+      "passed": true
+    },
+    {
+      "query": "Drona speech QA call quality",
+      "expected": "drona",
+      "retrieved": [
+        "drona",
+        "chakra"
+      ],
+      "passed": true
+    },
+    {
+      "query": "DPDzero competitor comparison",
+      "expected": "competitor",
+      "retrieved": [
+        "competitor"
+      ],
+      "passed": true
+    },
+    {
+      "query": "pricing quote discount",
+      "expected": "commercial",
+      "retrieved": [
+        "commercial"
+      ],
+      "passed": true
+    },
+    {
+      "query": "security compliance RBI guarantee",
+      "expected": "trust",
+      "retrieved": [
+        "trust",
+        "drona"
+      ],
+      "passed": true
+    },
+    {
+      "query": "refund fee offer",
+      "expected": "commercial",
+      "retrieved": [
+        "commercial"
+      ],
+      "passed": true
+    },
+    {
+      "query": "automation integration playbook",
+      "expected": "aastra",
+      "retrieved": [
+        "aastra",
+        "competitor"
+      ],
+      "passed": true
+    }
+  ]
+}

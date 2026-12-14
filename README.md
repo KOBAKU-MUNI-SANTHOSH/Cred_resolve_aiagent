@@ -2,6 +2,8 @@
 
 A B2B AI sales workspace for synthetic bank, NBFC, fintech and ARC prospects. The conversion is a **confirmed demo booking**, not a sale or recovered debt.
 
+**Live demo:** https://cred-resolve-aiagent.vercel.app/ · **Repository:** https://github.com/KOBAKU-MUNI-SANTHOSH/Cred_resolve_aiagent. An operator password is required; the project owner can retrieve it from their ignored `.env.local` file. This independent assignment uses only synthetic prospects and simulated outbound messages.
+
 ## Development
 
 Requires Node.js 22+ (Node 24 recommended).
@@ -40,7 +42,7 @@ npm run evaluate
 npm run sample-report
 ```
 
-Run `npm run evaluate:postgres` after configuring Supabase, and `npm run benchmark` with a real Gemini key. Live model results are never substituted with simulator results. The local retrieval result and generated synthetic sample report are in `docs/results/`.
+Run `npm run evaluate:postgres` after configuring Supabase, and `npm run benchmark` with a real Gemini key. Live model results are never substituted with simulator results. Both local and live PostgreSQL retrieval scored 12/12 on the small labelled query set. The initial two-model benchmark, full transcripts, and generated synthetic sample report are in `docs/results/`.
 
 ## Submission documentation
 
@@ -54,6 +56,6 @@ Run `npm run evaluate:postgres` after configuring Supabase, and `npm run benchma
 
 ## Secrets and cloud setup
 
-Execute `supabase/migrations/001_initial.sql`, set server-side Supabase variables, then run `npm run seed`. Deploy this repository to Vercel Hobby with the variables in `.env.example`; keep `ALLOW_SIMULATION=false` for the submission. Configure repository Actions variable `APP_URL` and secret `SCHEDULER_TOKEN` for autonomous work. The app refuses ephemeral local persistence on Vercel.
+The migration has been applied to the owner's Supabase project and six synthetic leads seeded. The app runs on Vercel Hobby with `ALLOW_SIMULATION=false`, a server-side Gemini key, an operator password, and persistent PostgreSQL. GitHub Actions has `APP_URL` and protected `SCHEDULER_TOKEN` configured for autonomous jobs. The app refuses ephemeral local persistence on Vercel.
 
-The cloud URL, live Gemini benchmark and production-database validation are pending until the account-owner setup and keys are complete. See the deployment guide for exact steps. No real prospects are contacted, and no business revenue or recovered debt is claimed.
+The live walkthrough confirmed a cited Gemini response, database-backed demo booking, and in-app management report. See the deployment guide and evaluation notes for reproduction and limitations. No real prospects are contacted, and no business revenue or recovered debt is claimed.
