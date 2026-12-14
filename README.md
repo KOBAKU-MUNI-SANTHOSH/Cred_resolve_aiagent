@@ -42,7 +42,7 @@ npm run evaluate
 npm run sample-report
 ```
 
-Run `npm run evaluate:postgres` after configuring Supabase, and `npm run benchmark` with a real Gemini key. Live model results are never substituted with simulator results. Both local and live PostgreSQL retrieval scored 12/12 on the small labelled query set. The initial two-model benchmark, full transcripts, and generated synthetic sample report are in `docs/results/`.
+Run `npm run evaluate:postgres` after configuring Supabase, and `npm run benchmark` with a real Gemini key. Live model results are never substituted with simulator results. Both local and live PostgreSQL retrieval scored 12/12 on the small labelled query set. The final two-model benchmark completed 12/12 workflows for each configured model, with 5/6 expected source checks each; full transcripts, earlier failed runs, the production smoke record, and the generated synthetic sample report are in `docs/results/`.
 
 ## Submission documentation
 

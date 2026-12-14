@@ -13,6 +13,8 @@ Published standard paid rates checked on 14 December 2026:
 
 Source: [Gemini API pricing](https://aistudio.google.com/docs/pricing). The Flash rates have a published future change; recheck rates before using this model outside the submission period. Output estimates include reported thinking tokens. Unknown model IDs do not receive an invented price; the deployment must configure the rate if switching candidates.
 
+The final 12-workflow live run used 44,751 reported tokens with Gemini 3.5 Flash-Lite and produced a USD 0.019258 paid-rate estimate. Gemini 3.1 Flash-Lite used 15,688 reported tokens; its paid rate was not verified, so no paid-rate estimate is claimed. The owner's configured API billing tier reported zero actual expenditure for these calls, subject to provider invoice verification.
+
 `estimated_model_cost = (input_tokens × input_rate + output_tokens × output_rate) / 1,000,000`
 
 Illustrative three-call conversation, each call using 1,500 input and 350 output tokens:

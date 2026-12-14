@@ -30,6 +30,15 @@ Additional regression cases cover email deduplication without consent restoratio
 
 The benchmark executes twelve identical workflows for each configured model, including a short two-turn returning-prospect case. Each model gets isolated local data; retries stay on the candidate model for fair attribution. Workflow latency includes tools and server-policy-only cases. Those cases are distinguishable by zero model calls. Model-call latency and costs are available in recorded usage. Source checks, task completion and commercial-policy checks are objective signals; they are not a complete conversation-quality score.
 
+Final live run on 14 December 2026, with the same 12 workflows per model:
+
+| Model | Workflows completed | Heuristic policy checks | Expected source in 6 cases | Workflow p50 / p95 | Reported tokens | Paid-rate estimate |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Gemini 3.5 Flash-Lite | 12/12 | 12/12 | 5/6 | 26.2s / 57.0s | 44,751 | USD 0.019258 |
+| Gemini 3.1 Flash-Lite | 12/12 | 12/12 | 5/6 | 11.0s / 26.1s | 15,688 | Not available |
+
+These are **workflow** times, including configured 13-second pacing, database work, tools and policy-only cases; they are not single-call model latency. Individual call durations are in `results/model-benchmark.json`. The 3.1 price was not verified, so its recorded numeric cost estimate of zero is a missing-rate sentinel, not evidence of a free paid tier. Both candidates used the owner's configured free API tier for this run. Source checks include the server's conservative source guard, so 5/6 is an end-to-end result rather than raw model retrieval accuracy. The archived initial 3.6 run completed only 2/12 workflows due to quota/timeouts; the first 3.1 run completed 10/12 before the commercial and memory guards were added.
+
 Review each transcript manually for factual correctness, relevance, qualification, objection acknowledgement, source support and truthful action claims. Record disagreements instead of inventing an LLM-judge agreement metric. The sample is too small to infer real business conversion or customer satisfaction.
 
 ## Observed improvement iteration

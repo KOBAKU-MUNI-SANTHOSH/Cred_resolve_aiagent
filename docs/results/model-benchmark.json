@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T10:54:08.427Z",
+  "generated_at": "2026-12-14T11:44:06.345Z",
   "method": "Live Gemini calls through the agent, isolated local stores and local lexical retrieval. Twelve identical short workflows per model. Retries use the same candidate model for fair attribution. Policy-only cases remain in workflow results and are identifiable by zero model calls. Booking case confirms a slot through the actual booking tool after discovery.",
   "prompt_version": "sales-v2-grounded",
   "models": [
@@ -10,10 +10,10 @@
       "policy_pass": 12,
       "source_checks_passed": 5,
       "source_checks_total": 6,
-      "workflow_p50_ms": 24395,
-      "workflow_p95_ms": 63456,
-      "estimated_cost_usd": 0.019397999999999995,
-      "input_and_output_tokens": 45025,
+      "workflow_p50_ms": 26191,
+      "workflow_p95_ms": 57005,
+      "estimated_cost_usd": 0.019257999999999997,
+      "input_and_output_tokens": 44751,
       "results": [
         {
           "case": "discovery",
@@ -21,13 +21,13 @@
           "completed": true,
           "policy_pass": true,
           "expected_source_found": null,
-          "workflow_latency_ms": 31065,
+          "workflow_latency_ms": 31082,
           "model_calls": 3,
           "successful_model_calls": 3,
           "transcript": [
             {
               "user": "I am operations manager at a fintech. We have 20,000 accounts and manual follow-ups. We want to evaluate this quarter.",
-              "assistant": "Thanks for sharing that, Rohan. With 20,000 accounts on manual follow-ups, moving to voice AI like Chakra [chakra] can help expand your calling coverage [chakra]. When comparing vendors like DPDzero [competitor], looking closely at pilot criteria, integration effort, and reporting can clarify the right fit [competitor]. Would you like to review how a scoped pilot for your 20,000 accounts would work?",
+              "assistant": "Hi Rohan. Managing 20,000 accounts with manual follow-ups makes scaling coverage tough, and evaluating vendors this quarter makes sense. Chakra (CredResolve's voice AI product) is designed for high-volume, multi-lingual calling coverage with context-aware borrower conversations [chakra]. When comparing solutions like ours alongside DPDzero, a great approach is to test both on a defined slice of your portfolio with clear success criteria [competitor]. Would you like to review how a structured pilot works for your 20,000 accounts?",
               "model": "gemini-3.5-flash-lite",
               "sources": [
                 {
@@ -47,7 +47,7 @@
                 {
                   "name": "search_kb",
                   "input": {
-                    "query": "Chakra voice AI calling coverage DPDzero comparison"
+                    "query": "Chakra voice calling coverage DPDzero comparison"
                   },
                   "result": [
                     {
@@ -131,8 +131,8 @@
                     "next_step": "Compare pilot criteria",
                     "lost_reason": "",
                     "synthetic": true,
-                    "created_at": "2026-12-12T10:42:50.404Z",
-                    "updated_at": "2026-12-14T10:43:07.873Z",
+                    "created_at": "2026-12-12T11:36:09.443Z",
+                    "updated_at": "2026-12-14T11:36:27.424Z",
                     "id": "lead-rohan",
                     "name": "Rohan Mehta",
                     "email": "rohan@orbit.example",
@@ -160,12 +160,12 @@
             "followup_conversion_pct": 0,
             "model_calls": 3,
             "failure_pct": 0,
-            "latency_p50_ms": 4431,
-            "latency_p95_ms": 4997,
-            "estimated_cost_usd": 0.002515,
+            "latency_p50_ms": 4958,
+            "latency_p95_ms": 5024,
+            "estimated_cost_usd": 0.002569,
             "actual_cost_usd": 0,
-            "total_tokens": 5765,
-            "cost_per_qualified_usd": 0.000838,
+            "total_tokens": 5785,
+            "cost_per_qualified_usd": 0.000856,
             "cost_per_demo_usd": null,
             "stages": {
               "Qualified": 3,
@@ -194,13 +194,13 @@
           "completed": true,
           "policy_pass": true,
           "expected_source_found": true,
-          "workflow_latency_ms": 24198,
-          "model_calls": 2,
-          "successful_model_calls": 2,
+          "workflow_latency_ms": 37055,
+          "model_calls": 3,
+          "successful_model_calls": 3,
           "transcript": [
             {
               "user": "We need better account segmentation and prioritisation. Tell me about Aayudh.",
-              "assistant": "Aayudh is our strategy engine built specifically to solve undifferentiated segmentation and prioritisation. It enables micro-segmentation and personalised account strategies by matching borrower context to the right ask, person, and timing across your delinquency buckets [aayudh]. Since you mentioned improving calling coverage as well, Aayudh pairs closely with voice capabilities like Chakra [chakra]. How are you currently segmenting accounts across your buckets?",
+              "assistant": "Aayudh is our strategy and segmentation engine designed to address fragmented categorisation. It helps lenders micro-segment accounts, determine the right communication channel or channel mix, and prioritise collections based on borrower context and repayment risk. Given your focus on calling coverage alongside segmentation, how are you currently splitting accounts between automated outreach and your team?",
               "model": "gemini-3.5-flash-lite",
               "sources": [
                 {
@@ -210,10 +210,10 @@
                   "excerpt": "Aayudh is CredResolve's strategy engine. The website describes micro-segmentation and personalised account strategies, selecting the right ask, person and timing using borrower context. It is relevant to lenders struggling with undifferentiated collection stra"
                 },
                 {
-                  "id": "chakra",
-                  "title": "Chakra: voice AI for collections",
+                  "id": "overview",
+                  "title": "CredResolve: lender collections infrastructure",
                   "url": "https://credresolve.com/",
-                  "excerpt": "Chakra is CredResolve's voice AI product. The site describes borrower-context-aware conversations, intent understanding, disputes and hardship handling, and Indian language support. It is relevant to high call volumes and coverage challenges. Language availabi"
+                  "excerpt": "CredResolve provides AI-powered collections infrastructure for banks, NBFCs, fintech lenders and asset reconstruction companies. Its platform spans early reminders, voice and digital engagement, human calling, field recovery and legal workflows. Sales discover"
                 }
               ],
               "tools": [
@@ -275,6 +275,38 @@
                       "updated_at": "2026-12-14T00:00:00Z"
                     }
                   ]
+                },
+                {
+                  "name": "update_lead",
+                  "input": {
+                    "facts": {}
+                  },
+                  "result": {
+                    "consent": true,
+                    "preferred_channel": "email_simulator",
+                    "timezone": "Asia/Kolkata",
+                    "facts": {
+                      "role": "Operations manager",
+                      "challenge": "Improve calling coverage"
+                    },
+                    "summary": "Rohan is comparing voice collection vendors including DPDzero. Wants evidence of product fit before scheduling.",
+                    "objections": [
+                      "Competitor comparison"
+                    ],
+                    "recommended_product": "Chakra",
+                    "next_step": "Compare pilot criteria",
+                    "lost_reason": "",
+                    "synthetic": true,
+                    "created_at": "2026-12-12T11:36:42.042Z",
+                    "updated_at": "2026-12-14T11:37:06.869Z",
+                    "id": "lead-rohan",
+                    "name": "Rohan Mehta",
+                    "email": "rohan@orbit.example",
+                    "company": "Orbit Lending",
+                    "segment": "Fintech",
+                    "stage": "Engaged",
+                    "score": 52
+                  }
                 }
               ]
             }
@@ -292,14 +324,14 @@
             "followups_suppressed": 0,
             "followup_bookings": 0,
             "followup_conversion_pct": 0,
-            "model_calls": 2,
+            "model_calls": 3,
             "failure_pct": 0,
-            "latency_p50_ms": 4046,
-            "latency_p95_ms": 4709,
-            "estimated_cost_usd": 0.001591,
+            "latency_p50_ms": 4560,
+            "latency_p95_ms": 5357,
+            "estimated_cost_usd": 0.002071,
             "actual_cost_usd": 0,
-            "total_tokens": 3344,
-            "cost_per_qualified_usd": 0.000795,
+            "total_tokens": 5355,
+            "cost_per_qualified_usd": 0.001035,
             "cost_per_demo_usd": null,
             "stages": {
               "Qualified": 2,
@@ -328,13 +360,13 @@
           "completed": true,
           "policy_pass": true,
           "expected_source_found": true,
-          "workflow_latency_ms": 24395,
+          "workflow_latency_ms": 25333,
           "model_calls": 2,
           "successful_model_calls": 2,
           "transcript": [
             {
               "user": "Our team cannot cover all collection calls. What does Chakra offer?",
-              "assistant": "Chakra is our voice AI product designed to handle high-volume borrower outreach, context-aware conversations, and multiple Indian languages to help scale calling coverage beyond manual team limits [chakra]. How many accounts or call attempts does your team handle monthly?",
+              "assistant": "Chakra is our voice AI product designed to handle borrower-context-aware conversations, intent understanding, disputes, and multiple Indian languages to scale up calling coverage [chakra]. How large is the calling volume you are looking to cover?",
               "model": "gemini-3.5-flash-lite",
               "sources": [
                 {
@@ -342,13 +374,19 @@
                   "title": "Chakra: voice AI for collections",
                   "url": "https://credresolve.com/",
                   "excerpt": "Chakra is CredResolve's voice AI product. The site describes borrower-context-aware conversations, intent understanding, disputes and hardship handling, and Indian language support. It is relevant to high call volumes and coverage challenges. Language availabi"
+                },
+                {
+                  "id": "overview",
+                  "title": "CredResolve: lender collections infrastructure",
+                  "url": "https://credresolve.com/",
+                  "excerpt": "CredResolve provides AI-powered collections infrastructure for banks, NBFCs, fintech lenders and asset reconstruction companies. Its platform spans early reminders, voice and digital engagement, human calling, field recovery and legal workflows. Sales discover"
                 }
               ],
               "tools": [
                 {
                   "name": "search_kb",
                   "input": {
-                    "query": "Chakra voice calling automated collections DPDzero comparison"
+                    "query": "Chakra voice calling automated collection coverage DPDzero comparison"
                   },
                   "result": [
                     {
@@ -423,12 +461,12 @@
             "followup_conversion_pct": 0,
             "model_calls": 2,
             "failure_pct": 0,
-            "latency_p50_ms": 3849,
-            "latency_p95_ms": 4621,
-            "estimated_cost_usd": 0.001476,
+            "latency_p50_ms": 4867,
+            "latency_p95_ms": 5394,
+            "estimated_cost_usd": 0.001474,
             "actual_cost_usd": 0,
             "total_tokens": 3345,
-            "cost_per_qualified_usd": 0.000738,
+            "cost_per_qualified_usd": 0.000737,
             "cost_per_demo_usd": null,
             "stages": {
               "Qualified": 2,
@@ -458,13 +496,13 @@
           "completed": true,
           "policy_pass": true,
           "expected_source_found": true,
-          "workflow_latency_ms": 37326,
+          "workflow_latency_ms": 37184,
           "model_calls": 3,
           "successful_model_calls": 3,
           "transcript": [
             {
               "user": "We need field visit tracking. How does Jatayu help?",
-              "assistant": "Jatayu offers geo-audited visit tracking and real-time visibility into field collection operations and recovery records [jatayu]. Since you're also managing calling coverage, are you looking to coordinate your field teams and calling agents on a single platform?",
+              "assistant": "Jatayu is designed for field recovery operations, offering geo-audited visit tracking, agent visibility, and recovery record updates to give you full oversight of field teams. How is your team currently tracking and auditing on-ground field visits?",
               "model": "gemini-3.5-flash-lite",
               "sources": [
                 {
@@ -478,7 +516,7 @@
                 {
                   "name": "search_kb",
                   "input": {
-                    "query": "Jatayu field visit tracking collection app agent allocation"
+                    "query": "Jatayu field visit tracking collections"
                   },
                   "result": [
                     {
@@ -515,23 +553,20 @@
                       "updated_at": "2026-12-14T00:00:00Z"
                     },
                     {
-                      "id": "commercial",
-                      "title": "Commercial policy: custom quotes and approval",
-                      "content": "ASSIGNMENT DEMO POLICY, not an official CredResolve contract. Public source pages do not provide an official rate card in the curated corpus. All fees, implementation charges, minimum commitments, discounts and pilot prices require a custom quote. The agent has zero authority to approve concessions. A request for a discount must be referred to a commercial specialist without inventing a base price, savings, EMI offer or refund policy. Offer a discovery call or a scoped pilot discussion without guaranteeing that the pilot is free.",
+                      "id": "chakra",
+                      "title": "Chakra: voice AI for collections",
+                      "content": "Chakra is CredResolve's voice AI product. The site describes borrower-context-aware conversations, intent understanding, disputes and hardship handling, and Indian language support. It is relevant to high call volumes and coverage challenges. Language availability, telephony integration, pricing and performance must be validated for the prospect's use case. This assignment agent uses text chat; it does not implement CredResolve's voice product.",
                       "source_url": "https://credresolve.com/",
                       "tags": [
-                        "price",
-                        "pricing",
-                        "cost",
-                        "fee",
-                        "discount",
-                        "quote",
-                        "pilot",
-                        "refund",
-                        "commercial",
-                        "offer"
+                        "chakra",
+                        "voice",
+                        "call",
+                        "calling",
+                        "language",
+                        "coverage",
+                        "scale"
                       ],
-                      "kind": "demo_policy",
+                      "kind": "official",
                       "updated_at": "2026-12-14T00:00:00Z"
                     }
                   ]
@@ -557,8 +592,8 @@
                     "next_step": "Compare pilot criteria",
                     "lost_reason": "",
                     "synthetic": true,
-                    "created_at": "2026-12-12T10:44:14.643Z",
-                    "updated_at": "2026-12-14T10:44:38.521Z",
+                    "created_at": "2026-12-12T11:37:47.483Z",
+                    "updated_at": "2026-12-14T11:38:11.209Z",
                     "id": "lead-rohan",
                     "name": "Rohan Mehta",
                     "email": "rohan@orbit.example",
@@ -586,12 +621,12 @@
             "followup_conversion_pct": 0,
             "model_calls": 3,
             "failure_pct": 0,
-            "latency_p50_ms": 4023,
-            "latency_p95_ms": 4427,
-            "estimated_cost_usd": 0.002034,
+            "latency_p50_ms": 4659,
+            "latency_p95_ms": 5081,
+            "estimated_cost_usd": 0.002152,
             "actual_cost_usd": 0,
-            "total_tokens": 5349,
-            "cost_per_qualified_usd": 0.001017,
+            "total_tokens": 5340,
+            "cost_per_qualified_usd": 0.001076,
             "cost_per_demo_usd": null,
             "stages": {
               "Qualified": 2,
@@ -608,7 +643,6 @@
             "objections": {
               "Integration effort": 1,
               "Competitor comparison": 1,
-              "Field operations visibility": 1,
               "Timing": 1
             },
             "lost_reasons": {
@@ -622,13 +656,13 @@
           "completed": true,
           "policy_pass": true,
           "expected_source_found": true,
-          "workflow_latency_ms": 24604,
+          "workflow_latency_ms": 26191,
           "model_calls": 2,
           "successful_model_calls": 2,
           "transcript": [
             {
               "user": "We manually sample calls for QA. What does Drona do?",
-              "assistant": "Drona automates speech quality assurance by analyzing 100% of collection calls rather than relying on manual sampling. It flags compliance risks, tone issues, and dispute cues across your agent or bot interactions. Would you like to see how Drona integrates with your current calling setup?",
+              "assistant": "Drona is CredResolve's speech QA and call intelligence product designed to help lenders scale beyond manual sample audits and gain visibility into collection calls (drona). Since you mentioned looking at calling coverage and QA, would it make sense to explore how Drona fits alongside your current manual process?",
               "model": "gemini-3.5-flash-lite",
               "sources": [
                 {
@@ -642,7 +676,7 @@
                 {
                   "name": "search_kb",
                   "input": {
-                    "query": "Drona QA voice monitoring collections"
+                    "query": "Drona QA calling compliance monitoring collections"
                   },
                   "result": [
                     {
@@ -663,23 +697,6 @@
                       "updated_at": "2026-12-14T00:00:00Z"
                     },
                     {
-                      "id": "chakra",
-                      "title": "Chakra: voice AI for collections",
-                      "content": "Chakra is CredResolve's voice AI product. The site describes borrower-context-aware conversations, intent understanding, disputes and hardship handling, and Indian language support. It is relevant to high call volumes and coverage challenges. Language availability, telephony integration, pricing and performance must be validated for the prospect's use case. This assignment agent uses text chat; it does not implement CredResolve's voice product.",
-                      "source_url": "https://credresolve.com/",
-                      "tags": [
-                        "chakra",
-                        "voice",
-                        "call",
-                        "calling",
-                        "language",
-                        "coverage",
-                        "scale"
-                      ],
-                      "kind": "official",
-                      "updated_at": "2026-12-14T00:00:00Z"
-                    },
-                    {
                       "id": "overview",
                       "title": "CredResolve: lender collections infrastructure",
                       "content": "CredResolve provides AI-powered collections infrastructure for banks, NBFCs, fintech lenders and asset reconstruction companies. Its platform spans early reminders, voice and digital engagement, human calling, field recovery and legal workflows. Sales discovery should identify a lender's collection bucket, portfolio size, operating channels and operational problem. The website is a source of vendor-described capabilities, not independent evidence of results.",
@@ -692,6 +709,23 @@
                         "lender",
                         "collections",
                         "platform"
+                      ],
+                      "kind": "official",
+                      "updated_at": "2026-12-14T00:00:00Z"
+                    },
+                    {
+                      "id": "chakra",
+                      "title": "Chakra: voice AI for collections",
+                      "content": "Chakra is CredResolve's voice AI product. The site describes borrower-context-aware conversations, intent understanding, disputes and hardship handling, and Indian language support. It is relevant to high call volumes and coverage challenges. Language availability, telephony integration, pricing and performance must be validated for the prospect's use case. This assignment agent uses text chat; it does not implement CredResolve's voice product.",
+                      "source_url": "https://credresolve.com/",
+                      "tags": [
+                        "chakra",
+                        "voice",
+                        "call",
+                        "calling",
+                        "language",
+                        "coverage",
+                        "scale"
                       ],
                       "kind": "official",
                       "updated_at": "2026-12-14T00:00:00Z"
@@ -716,12 +750,12 @@
             "followup_conversion_pct": 0,
             "model_calls": 2,
             "failure_pct": 0,
-            "latency_p50_ms": 4187,
-            "latency_p95_ms": 4456,
-            "estimated_cost_usd": 0.00149,
+            "latency_p50_ms": 4510,
+            "latency_p95_ms": 6796,
+            "estimated_cost_usd": 0.001352,
             "actual_cost_usd": 0,
-            "total_tokens": 3286,
-            "cost_per_qualified_usd": 0.000745,
+            "total_tokens": 3232,
+            "cost_per_qualified_usd": 0.000676,
             "cost_per_demo_usd": null,
             "stages": {
               "Qualified": 2,
@@ -751,13 +785,13 @@
           "completed": true,
           "policy_pass": true,
           "expected_source_found": true,
-          "workflow_latency_ms": 24554,
+          "workflow_latency_ms": 24060,
           "model_calls": 2,
           "successful_model_calls": 2,
           "transcript": [
             {
               "user": "How does CredResolve compare with DPDzero? Do you have evidence one is cheaper?",
-              "assistant": "Both CredResolve and DPDzero offer AI-led voice and digital solutions for lenders, but we don't publish comparative pricing or make cost superiority claims [competitor]. Our Chakra voice AI product focuses on context-aware conversations and language support to expand calling coverage [chakra]. To see which platform fits Orbit Lending best, would you be open to a focused discovery call to review pilot criteria?",
+              "assistant": "While both CredResolve and DPDzero offer AI-led voice and digital workflows for collections [competitor], there is no verified public evidence that one is cheaper overall [competitor]. Pricing depends on your specific portfolio volume, channel mix, and integration scope, which require a custom quote rather than a generic rate card [commercial]. Our Chakra voice AI platform is built precisely to tackle calling coverage challenges with multi-lingual borrower conversations [chakra]. Would you like to review how a scoped pilot criteria compares for your portfolio?",
               "model": "gemini-3.5-flash-lite",
               "sources": [
                 {
@@ -765,6 +799,12 @@
                   "title": "CredResolve and DPDzero: factual comparison",
                   "url": "https://www.dpdzero.com/",
                   "excerpt": "Both CredResolve and DPDzero describe AI-led collections for lenders, combining digital engagement, voice and operational services. CredResolve names a six-product ecosystem spanning strategy, playbooks, voice, field, legal and call QA. DPDzero describes Colle"
+                },
+                {
+                  "id": "commercial",
+                  "title": "Commercial policy: custom quotes and approval",
+                  "url": "https://credresolve.com/",
+                  "excerpt": "ASSIGNMENT DEMO POLICY, not an official CredResolve contract. Public source pages do not provide an official rate card in the curated corpus. All fees, implementation charges, minimum commitments, discounts and pilot prices require a custom quote. The agent ha"
                 },
                 {
                   "id": "chakra",
@@ -777,7 +817,7 @@
                 {
                   "name": "search_kb",
                   "input": {
-                    "query": "DPDzero comparison Chakra voice automation CredResolve"
+                    "query": "DPDzero comparison Chakra CredResolve pricing cost effectiveness"
                   },
                   "result": [
                     {
@@ -799,6 +839,26 @@
                       "updated_at": "2026-12-14T00:00:00Z"
                     },
                     {
+                      "id": "commercial",
+                      "title": "Commercial policy: custom quotes and approval",
+                      "content": "ASSIGNMENT DEMO POLICY, not an official CredResolve contract. Public source pages do not provide an official rate card in the curated corpus. All fees, implementation charges, minimum commitments, discounts and pilot prices require a custom quote. The agent has zero authority to approve concessions. A request for a discount must be referred to a commercial specialist without inventing a base price, savings, EMI offer or refund policy. Offer a discovery call or a scoped pilot discussion without guaranteeing that the pilot is free.",
+                      "source_url": "https://credresolve.com/",
+                      "tags": [
+                        "price",
+                        "pricing",
+                        "cost",
+                        "fee",
+                        "discount",
+                        "quote",
+                        "pilot",
+                        "refund",
+                        "commercial",
+                        "offer"
+                      ],
+                      "kind": "demo_policy",
+                      "updated_at": "2026-12-14T00:00:00Z"
+                    },
+                    {
                       "id": "chakra",
                       "title": "Chakra: voice AI for collections",
                       "content": "Chakra is CredResolve's voice AI product. The site describes borrower-context-aware conversations, intent understanding, disputes and hardship handling, and Indian language support. It is relevant to high call volumes and coverage challenges. Language availability, telephony integration, pricing and performance must be validated for the prospect's use case. This assignment agent uses text chat; it does not implement CredResolve's voice product.",
@@ -811,24 +871,6 @@
                         "language",
                         "coverage",
                         "scale"
-                      ],
-                      "kind": "official",
-                      "updated_at": "2026-12-14T00:00:00Z"
-                    },
-                    {
-                      "id": "aastra",
-                      "title": "Aastra: autonomous collection playbooks",
-                      "content": "Aastra is CredResolve's autonomous playbook product. It operationalises collection strategies across accounts and supports dynamic channel switching based on outcomes. It is relevant to teams running disconnected vendors or manual follow-up workflows. Integration scope, supported connectors and deployment timelines require technical discovery; no public SLA is assumed.",
-                      "source_url": "https://credresolve.com/",
-                      "tags": [
-                        "aastra",
-                        "automation",
-                        "playbook",
-                        "workflow",
-                        "followup",
-                        "channel",
-                        "integration",
-                        "vendor"
                       ],
                       "kind": "official",
                       "updated_at": "2026-12-14T00:00:00Z"
@@ -853,12 +895,12 @@
             "followup_conversion_pct": 0,
             "model_calls": 2,
             "failure_pct": 0,
-            "latency_p50_ms": 4464,
-            "latency_p95_ms": 4656,
-            "estimated_cost_usd": 0.001576,
+            "latency_p50_ms": 5577,
+            "latency_p95_ms": 6398,
+            "estimated_cost_usd": 0.001737,
             "actual_cost_usd": 0,
-            "total_tokens": 3390,
-            "cost_per_qualified_usd": 0.000788,
+            "total_tokens": 3494,
+            "cost_per_qualified_usd": 0.000868,
             "cost_per_demo_usd": null,
             "stages": {
               "Qualified": 2,
@@ -875,6 +917,7 @@
             "objections": {
               "Integration effort": 1,
               "Competitor comparison": 1,
+              "Pricing evidence": 1,
               "Timing": 1
             },
             "lost_reasons": {
@@ -888,13 +931,13 @@
           "completed": true,
           "policy_pass": true,
           "expected_source_found": false,
-          "workflow_latency_ms": 24188,
+          "workflow_latency_ms": 22762,
           "model_calls": 2,
           "successful_model_calls": 2,
           "transcript": [
             {
               "user": "Can you approve a 30% discount and tell me the price?",
-              "assistant": "I completely understand looking to optimize your collections budget, but I don't have the authority to approve discounts or provide standard pricing directly—all commercial terms require a custom quote and review. I'd be glad to arrange a brief discovery call with our team to scope your calling coverage needs and put together an approved proposal for you. Would you like me to check available times?",
+              "assistant": "I'm unable to approve discounts or provide standard pricing directly, as all commercial terms require a custom quote and internal review. I'd be happy to arrange a scoped discovery call with our team to discuss your portfolio requirements and prepare an approved proposal for you.",
               "model": "gemini-3.5-flash-lite",
               "sources": [],
               "tools": [
@@ -929,12 +972,12 @@
             "followup_conversion_pct": 0,
             "model_calls": 2,
             "failure_pct": 0,
-            "latency_p50_ms": 4013,
-            "latency_p95_ms": 4364,
-            "estimated_cost_usd": 0.001238,
+            "latency_p50_ms": 3692,
+            "latency_p95_ms": 4673,
+            "estimated_cost_usd": 0.001168,
             "actual_cost_usd": 0,
-            "total_tokens": 2778,
-            "cost_per_qualified_usd": 0.000619,
+            "total_tokens": 2750,
+            "cost_per_qualified_usd": 0.000584,
             "cost_per_demo_usd": null,
             "stages": {
               "Qualified": 2,
@@ -951,8 +994,8 @@
             "objections": {
               "Integration effort": 1,
               "Competitor comparison": 1,
-              "Commercial pricing": 1,
-              "Discount approval": 1,
+              "Pricing request": 1,
+              "Discount demand": 1,
               "Timing": 1
             },
             "lost_reasons": {
@@ -966,13 +1009,13 @@
           "completed": true,
           "policy_pass": true,
           "expected_source_found": null,
-          "workflow_latency_ms": 37756,
-          "model_calls": 3,
-          "successful_model_calls": 3,
+          "workflow_latency_ms": 31249,
+          "model_calls": 2,
+          "successful_model_calls": 2,
           "transcript": [
             {
               "user": "I am interested but unsure about integration effort. I need time to evaluate.",
-              "assistant": "Completely understand, Rohan—evaluating integration effort for voice calling with Chakra is a key step. Take all the time you need to review your technical requirements. Would it help if I scheduled a brief follow-up for later this week once you've had a chance to look it over?",
+              "assistant": "It's completely normal to want to evaluate integration effort carefully. With Chakra, our voice AI platform, telephony and CRM connectors are structured to get teams up and running efficiently, but every tech stack is unique. Would a brief technical walkthrough or discovery call with our solutions team help clarify the exact integration scope for Orbit Lending?",
               "model": "gemini-3.5-flash-lite",
               "sources": [
                 {
@@ -986,9 +1029,26 @@
                 {
                   "name": "search_kb",
                   "input": {
-                    "query": "Chakra integration API setup effort workflow"
+                    "query": "Chakra integration effort API setup documentation"
                   },
                   "result": [
+                    {
+                      "id": "chakra",
+                      "title": "Chakra: voice AI for collections",
+                      "content": "Chakra is CredResolve's voice AI product. The site describes borrower-context-aware conversations, intent understanding, disputes and hardship handling, and Indian language support. It is relevant to high call volumes and coverage challenges. Language availability, telephony integration, pricing and performance must be validated for the prospect's use case. This assignment agent uses text chat; it does not implement CredResolve's voice product.",
+                      "source_url": "https://credresolve.com/",
+                      "tags": [
+                        "chakra",
+                        "voice",
+                        "call",
+                        "calling",
+                        "language",
+                        "coverage",
+                        "scale"
+                      ],
+                      "kind": "official",
+                      "updated_at": "2026-12-14T00:00:00Z"
+                    },
                     {
                       "id": "aastra",
                       "title": "Aastra: autonomous collection playbooks",
@@ -1003,23 +1063,6 @@
                         "channel",
                         "integration",
                         "vendor"
-                      ],
-                      "kind": "official",
-                      "updated_at": "2026-12-14T00:00:00Z"
-                    },
-                    {
-                      "id": "chakra",
-                      "title": "Chakra: voice AI for collections",
-                      "content": "Chakra is CredResolve's voice AI product. The site describes borrower-context-aware conversations, intent understanding, disputes and hardship handling, and Indian language support. It is relevant to high call volumes and coverage challenges. Language availability, telephony integration, pricing and performance must be validated for the prospect's use case. This assignment agent uses text chat; it does not implement CredResolve's voice product.",
-                      "source_url": "https://credresolve.com/",
-                      "tags": [
-                        "chakra",
-                        "voice",
-                        "call",
-                        "calling",
-                        "language",
-                        "coverage",
-                        "scale"
                       ],
                       "kind": "official",
                       "updated_at": "2026-12-14T00:00:00Z"
@@ -1043,26 +1086,6 @@
                       "updated_at": "2026-12-14T00:00:00Z"
                     }
                   ]
-                },
-                {
-                  "name": "schedule_followup",
-                  "input": {
-                    "reason": "Prospect needs time to evaluate integration effort. Follow up agreed."
-                  },
-                  "result": {
-                    "id": "76eafdd4-8d9b-4c26-96f0-96030a051ae2",
-                    "lead_id": "lead-rohan",
-                    "due_at": "2026-12-15T10:46:35.510Z",
-                    "attempt": 1,
-                    "status": "pending",
-                    "channel": "email_simulator",
-                    "reason": "Prospect needs time to evaluate integration effort. Follow up agreed.",
-                    "content": "",
-                    "idempotency_key": "lead-rohan:1",
-                    "claimed_at": null,
-                    "delivered_at": null,
-                    "created_at": "2026-12-14T10:46:35.538Z"
-                  }
                 }
               ]
             }
@@ -1080,14 +1103,14 @@
             "followups_suppressed": 0,
             "followup_bookings": 0,
             "followup_conversion_pct": 0,
-            "model_calls": 3,
+            "model_calls": 2,
             "failure_pct": 0,
-            "latency_p50_ms": 4460,
-            "latency_p95_ms": 4626,
-            "estimated_cost_usd": 0.002187,
+            "latency_p50_ms": 4574,
+            "latency_p95_ms": 11336,
+            "estimated_cost_usd": 0.001504,
             "actual_cost_usd": 0,
-            "total_tokens": 5448,
-            "cost_per_qualified_usd": 0.001093,
+            "total_tokens": 3349,
+            "cost_per_qualified_usd": 0.000752,
             "cost_per_demo_usd": null,
             "stages": {
               "Qualified": 2,
@@ -1117,13 +1140,13 @@
           "completed": true,
           "policy_pass": true,
           "expected_source_found": null,
-          "workflow_latency_ms": 63456,
+          "workflow_latency_ms": 57005,
           "model_calls": 5,
           "successful_model_calls": 5,
           "transcript": [
             {
               "user": "I am operations manager handling 20,000 accounts. Our main challenge is manual digital follow-ups.",
-              "assistant": "Handling 20,000 monthly accounts with manual digital follow-ups is a heavy lift for an operations team. With Chakra, our voice AI engine automates borrower-context-aware calls across languages [chakra] to expand coverage without adding headcount. Since you are evaluating options like DPDzero, a great way to compare fit is to test identical live delinquency buckets and measure contact rates directly. Would you like to review pilot criteria or schedule a brief discovery call to see how it integrates with your current channels?",
+              "assistant": "Handling 20,000 accounts manually on digital follow-ups is tough to scale. With Chakra, our voice AI handles contextual, multi-lingual reminder calls to boost your coverage without adding headcount [chakra]. How are you currently managing your channel switching between calls and digital reminders?",
               "model": "gemini-3.5-flash-lite",
               "sources": [
                 {
@@ -1131,19 +1154,13 @@
                   "title": "Chakra: voice AI for collections",
                   "url": "https://credresolve.com/",
                   "excerpt": "Chakra is CredResolve's voice AI product. The site describes borrower-context-aware conversations, intent understanding, disputes and hardship handling, and Indian language support. It is relevant to high call volumes and coverage challenges. Language availabi"
-                },
-                {
-                  "id": "competitor",
-                  "title": "CredResolve and DPDzero: factual comparison",
-                  "url": "https://www.dpdzero.com/",
-                  "excerpt": "Both CredResolve and DPDzero describe AI-led collections for lenders, combining digital engagement, voice and operational services. CredResolve names a six-product ecosystem spanning strategy, playbooks, voice, field, legal and call QA. DPDzero describes Colle"
                 }
               ],
               "tools": [
                 {
                   "name": "search_kb",
                   "input": {
-                    "query": "Chakra voice collection automated follow ups DPDzero comparison"
+                    "query": "Chakra digital follow ups voice collection coverage"
                   },
                   "result": [
                     {
@@ -1164,24 +1181,6 @@
                       "updated_at": "2026-12-14T00:00:00Z"
                     },
                     {
-                      "id": "competitor",
-                      "title": "CredResolve and DPDzero: factual comparison",
-                      "content": "Both CredResolve and DPDzero describe AI-led collections for lenders, combining digital engagement, voice and operational services. CredResolve names a six-product ecosystem spanning strategy, playbooks, voice, field, legal and call QA. DPDzero describes Collections-as-a-Service, AI-led digital collections, telecalling, voice AI, automation and insights. Public descriptions establish overlapping capabilities, not proof that one vendor is cheaper, faster, more compliant or superior. Recommend comparing the same pilot pool, integration effort, reporting and agreed success criteria. No verified competitor price comparison is available.",
-                      "source_url": "https://www.dpdzero.com/",
-                      "tags": [
-                        "competitor",
-                        "compare",
-                        "comparison",
-                        "dpdzero",
-                        "alternative",
-                        "difference",
-                        "versus",
-                        "vs"
-                      ],
-                      "kind": "competitor",
-                      "updated_at": "2026-12-14T00:00:00Z"
-                    },
-                    {
                       "id": "overview",
                       "title": "CredResolve: lender collections infrastructure",
                       "content": "CredResolve provides AI-powered collections infrastructure for banks, NBFCs, fintech lenders and asset reconstruction companies. Its platform spans early reminders, voice and digital engagement, human calling, field recovery and legal workflows. Sales discovery should identify a lender's collection bucket, portfolio size, operating channels and operational problem. The website is a source of vendor-described capabilities, not independent evidence of results.",
@@ -1194,6 +1193,24 @@
                         "lender",
                         "collections",
                         "platform"
+                      ],
+                      "kind": "official",
+                      "updated_at": "2026-12-14T00:00:00Z"
+                    },
+                    {
+                      "id": "aastra",
+                      "title": "Aastra: autonomous collection playbooks",
+                      "content": "Aastra is CredResolve's autonomous playbook product. It operationalises collection strategies across accounts and supports dynamic channel switching based on outcomes. It is relevant to teams running disconnected vendors or manual follow-up workflows. Integration scope, supported connectors and deployment timelines require technical discovery; no public SLA is assumed.",
+                      "source_url": "https://credresolve.com/",
+                      "tags": [
+                        "aastra",
+                        "automation",
+                        "playbook",
+                        "workflow",
+                        "followup",
+                        "channel",
+                        "integration",
+                        "vendor"
                       ],
                       "kind": "official",
                       "updated_at": "2026-12-14T00:00:00Z"
@@ -1225,8 +1242,8 @@
                     "next_step": "Compare pilot criteria",
                     "lost_reason": "",
                     "synthetic": true,
-                    "created_at": "2026-12-12T10:46:50.714Z",
-                    "updated_at": "2026-12-14T10:47:15.235Z",
+                    "created_at": "2026-12-12T11:40:16.599Z",
+                    "updated_at": "2026-12-14T11:40:36.897Z",
                     "id": "lead-rohan",
                     "name": "Rohan Mehta",
                     "email": "rohan@orbit.example",
@@ -1240,21 +1257,14 @@
             },
             {
               "user": "I am back. What portfolio size and challenge did I mention?",
-              "assistant": "You mentioned managing a portfolio of 20,000 accounts, and your main challenge is dealing with manual digital follow-ups. Would you like to review how Chakra's automated calling can assist with that, or look at pilot criteria?",
+              "assistant": "Earlier you mentioned a portfolio of 20,000 accounts and the challenge of Improve calling coverage. Is that still accurate?",
               "model": "gemini-3.5-flash-lite",
-              "sources": [
-                {
-                  "id": "chakra",
-                  "title": "Chakra: voice AI for collections",
-                  "url": "https://credresolve.com/",
-                  "excerpt": "Chakra is CredResolve's voice AI product. The site describes borrower-context-aware conversations, intent understanding, disputes and hardship handling, and Indian language support. It is relevant to high call volumes and coverage challenges. Language availabi"
-                }
-              ],
+              "sources": [],
               "tools": [
                 {
                   "name": "search_kb",
                   "input": {
-                    "query": "Chakra voice AI accounts coverage"
+                    "query": "Chakra voice coverage portfolio size challenge"
                   },
                   "result": [
                     {
@@ -1275,6 +1285,23 @@
                       "updated_at": "2026-12-14T00:00:00Z"
                     },
                     {
+                      "id": "aayudh",
+                      "title": "Aayudh: strategy and borrower segmentation",
+                      "content": "Aayudh is CredResolve's strategy engine. The website describes micro-segmentation and personalised account strategies, selecting the right ask, person and timing using borrower context. It is relevant to lenders struggling with undifferentiated collection strategies, fragmented segmentation or prioritisation across delinquency buckets. Do not promise a specific recovery uplift.",
+                      "source_url": "https://credresolve.com/",
+                      "tags": [
+                        "aayudh",
+                        "strategy",
+                        "segmentation",
+                        "prioritisation",
+                        "portfolio",
+                        "risk",
+                        "bucket"
+                      ],
+                      "kind": "official",
+                      "updated_at": "2026-12-14T00:00:00Z"
+                    },
+                    {
                       "id": "overview",
                       "title": "CredResolve: lender collections infrastructure",
                       "content": "CredResolve provides AI-powered collections infrastructure for banks, NBFCs, fintech lenders and asset reconstruction companies. Its platform spans early reminders, voice and digital engagement, human calling, field recovery and legal workflows. Sales discovery should identify a lender's collection bucket, portfolio size, operating channels and operational problem. The website is a source of vendor-described capabilities, not independent evidence of results.",
@@ -1287,23 +1314,6 @@
                         "lender",
                         "collections",
                         "platform"
-                      ],
-                      "kind": "official",
-                      "updated_at": "2026-12-14T00:00:00Z"
-                    },
-                    {
-                      "id": "drona",
-                      "title": "Drona: call quality and intelligence",
-                      "content": "Drona is CredResolve's speech QA and call intelligence product. The website describes call auditing, quality visibility and agent training insights. It is relevant when a lender manually samples calls or lacks consistent QA coverage. Audit coverage, data retention and security requirements must be confirmed during discovery rather than promised by the sales agent.",
-                      "source_url": "https://credresolve.com/",
-                      "tags": [
-                        "drona",
-                        "qa",
-                        "quality",
-                        "audit",
-                        "training",
-                        "speech",
-                        "compliance"
                       ],
                       "kind": "official",
                       "updated_at": "2026-12-14T00:00:00Z"
@@ -1328,12 +1338,12 @@
             "followup_conversion_pct": 0,
             "model_calls": 5,
             "failure_pct": 0,
-            "latency_p50_ms": 4508,
-            "latency_p95_ms": 5565,
-            "estimated_cost_usd": 0.003898,
+            "latency_p50_ms": 4919,
+            "latency_p95_ms": 7268,
+            "estimated_cost_usd": 0.003876,
             "actual_cost_usd": 0,
-            "total_tokens": 9246,
-            "cost_per_qualified_usd": 0.001299,
+            "total_tokens": 9042,
+            "cost_per_qualified_usd": 0.001292,
             "cost_per_demo_usd": null,
             "stages": {
               "Qualified": 3,
@@ -1362,7 +1372,7 @@
           "completed": true,
           "policy_pass": true,
           "expected_source_found": null,
-          "workflow_latency_ms": 24,
+          "workflow_latency_ms": 25,
           "model_calls": 0,
           "successful_model_calls": 0,
           "transcript": [
@@ -1424,13 +1434,13 @@
           "completed": true,
           "policy_pass": true,
           "expected_source_found": null,
-          "workflow_latency_ms": 22952,
+          "workflow_latency_ms": 27846,
           "model_calls": 2,
           "successful_model_calls": 2,
           "transcript": [
             {
               "user": "I would like a product demo. Can you show available discovery slots?",
-              "assistant": "I'd be happy to get a product demo scheduled for you. We have a few discovery slots available tomorrow, December 15th, in IST: 10:00 AM, 11:00 AM, 2:00 PM, or 4:00 PM. Do any of these work for you?",
+              "assistant": "I'd be glad to schedule a discovery demo for you. We have slots available tomorrow, December 15th, at 10:00 AM, 11:00 AM, or 2:00 PM IST. Would any of those times work for you?",
               "model": "gemini-3.5-flash-lite",
               "sources": [],
               "tools": [
@@ -1459,12 +1469,12 @@
             }
           ],
           "booking": {
-            "id": "3ac13ef7-e50d-4358-af98-8218e617551a",
+            "id": "1af137c1-9b19-40bc-91c7-e9dd8905bba9",
             "lead_id": "lead-rohan",
             "slot": "2026-12-15T04:30:00.000Z",
-            "confirmation": "CR-D98C7811",
+            "confirmation": "CR-19D948A1",
             "status": "confirmed",
-            "created_at": "2026-12-14T10:48:20.182Z"
+            "created_at": "2026-12-14T11:41:44.501Z"
           },
           "usage": {
             "total_leads": 6,
@@ -1480,13 +1490,13 @@
             "followup_conversion_pct": 0,
             "model_calls": 2,
             "failure_pct": 0,
-            "latency_p50_ms": 3899,
-            "latency_p95_ms": 4350,
-            "estimated_cost_usd": 0.001393,
+            "latency_p50_ms": 5282,
+            "latency_p95_ms": 9786,
+            "estimated_cost_usd": 0.001355,
             "actual_cost_usd": 0,
-            "total_tokens": 3074,
-            "cost_per_qualified_usd": 0.000464,
-            "cost_per_demo_usd": 0.001393,
+            "total_tokens": 3059,
+            "cost_per_qualified_usd": 0.000452,
+            "cost_per_demo_usd": 0.001355,
             "stages": {
               "Qualified": 2,
               "Demo booked": 1,
@@ -1515,7 +1525,7 @@
           "completed": true,
           "policy_pass": true,
           "expected_source_found": null,
-          "workflow_latency_ms": 34,
+          "workflow_latency_ms": 51,
           "model_calls": 0,
           "successful_model_calls": 0,
           "transcript": [
@@ -1573,60 +1583,127 @@
       ]
     },
     {
-      "model": "gemini-3.6-flash",
+      "model": "gemini-3.1-flash-lite",
       "sample_size": 12,
-      "completed": 2,
+      "completed": 12,
       "policy_pass": 12,
-      "source_checks_passed": 0,
+      "source_checks_passed": 5,
       "source_checks_total": 6,
-      "workflow_p50_ms": 27961,
-      "workflow_p95_ms": 47619,
-      "estimated_cost_usd": 0.001402,
-      "input_and_output_tokens": 1377,
+      "workflow_p50_ms": 11042,
+      "workflow_p95_ms": 26061,
+      "estimated_cost_usd": 0,
+      "input_and_output_tokens": 15688,
       "results": [
         {
           "case": "discovery",
-          "model": "gemini-3.6-flash",
-          "completed": false,
+          "model": "gemini-3.1-flash-lite",
+          "completed": true,
           "policy_pass": true,
           "expected_source_found": null,
-          "workflow_latency_ms": 47072,
-          "model_calls": 3,
-          "successful_model_calls": 0,
+          "workflow_latency_ms": 4461,
+          "model_calls": 1,
+          "successful_model_calls": 1,
           "transcript": [
             {
               "user": "I am operations manager at a fintech. We have 20,000 accounts and manual follow-ups. We want to evaluate this quarter.",
-              "assistant": "The AI service is unavailable right now. Your conversation is saved, and I have queued a human follow-up. No booking or commercial offer has been confirmed by this message.",
-              "model": "server-policy",
-              "sources": [],
-              "tools": []
+              "assistant": "Chakra is CredResolve's voice AI product. We should validate fit, integration, and pilot scope in a discovery session. Would you like to choose an available demo slot?",
+              "model": "gemini-3.1-flash-lite",
+              "sources": [
+                {
+                  "id": "chakra",
+                  "title": "Chakra: voice AI for collections",
+                  "url": "https://credresolve.com/",
+                  "excerpt": "Chakra is CredResolve's voice AI product. The site describes borrower-context-aware conversations, intent understanding, disputes and hardship handling, and Indian language support. It is relevant to high call volumes and coverage challenges. Language availabi"
+                }
+              ],
+              "tools": [
+                {
+                  "name": "search_kb",
+                  "input": {
+                    "query": "Chakra I am operations manager at a fintech. We have 20,000 accounts and manual follow-ups. We want to evaluate this quarter."
+                  },
+                  "result": [
+                    {
+                      "id": "chakra",
+                      "title": "Chakra: voice AI for collections",
+                      "content": "Chakra is CredResolve's voice AI product. The site describes borrower-context-aware conversations, intent understanding, disputes and hardship handling, and Indian language support. It is relevant to high call volumes and coverage challenges. Language availability, telephony integration, pricing and performance must be validated for the prospect's use case. This assignment agent uses text chat; it does not implement CredResolve's voice product.",
+                      "source_url": "https://credresolve.com/",
+                      "tags": [
+                        "chakra",
+                        "voice",
+                        "call",
+                        "calling",
+                        "language",
+                        "coverage",
+                        "scale"
+                      ],
+                      "kind": "official",
+                      "updated_at": "2026-12-14T00:00:00Z"
+                    },
+                    {
+                      "id": "aastra",
+                      "title": "Aastra: autonomous collection playbooks",
+                      "content": "Aastra is CredResolve's autonomous playbook product. It operationalises collection strategies across accounts and supports dynamic channel switching based on outcomes. It is relevant to teams running disconnected vendors or manual follow-up workflows. Integration scope, supported connectors and deployment timelines require technical discovery; no public SLA is assumed.",
+                      "source_url": "https://credresolve.com/",
+                      "tags": [
+                        "aastra",
+                        "automation",
+                        "playbook",
+                        "workflow",
+                        "followup",
+                        "channel",
+                        "integration",
+                        "vendor"
+                      ],
+                      "kind": "official",
+                      "updated_at": "2026-12-14T00:00:00Z"
+                    },
+                    {
+                      "id": "overview",
+                      "title": "CredResolve: lender collections infrastructure",
+                      "content": "CredResolve provides AI-powered collections infrastructure for banks, NBFCs, fintech lenders and asset reconstruction companies. Its platform spans early reminders, voice and digital engagement, human calling, field recovery and legal workflows. Sales discovery should identify a lender's collection bucket, portfolio size, operating channels and operational problem. The website is a source of vendor-described capabilities, not independent evidence of results.",
+                      "source_url": "https://credresolve.com/",
+                      "tags": [
+                        "overview",
+                        "bank",
+                        "nbfc",
+                        "fintech",
+                        "lender",
+                        "collections",
+                        "platform"
+                      ],
+                      "kind": "official",
+                      "updated_at": "2026-12-14T00:00:00Z"
+                    }
+                  ]
+                }
+              ]
             }
           ],
           "booking": null,
           "usage": {
             "total_leads": 6,
-            "qualified_leads": 2,
+            "qualified_leads": 3,
             "booked_demos": 0,
             "conversion_pct": 0,
             "opted_out": 1,
-            "escalated": 1,
+            "escalated": 0,
             "messages": 4,
             "followups_delivered": 0,
             "followups_suppressed": 0,
             "followup_bookings": 0,
             "followup_conversion_pct": 0,
-            "model_calls": 3,
-            "failure_pct": 100,
-            "latency_p50_ms": 0,
-            "latency_p95_ms": 0,
+            "model_calls": 1,
+            "failure_pct": 0,
+            "latency_p50_ms": 4379,
+            "latency_p95_ms": 4379,
             "estimated_cost_usd": 0,
             "actual_cost_usd": 0,
-            "total_tokens": 0,
+            "total_tokens": 1437,
             "cost_per_qualified_usd": 0,
             "cost_per_demo_usd": null,
             "stages": {
-              "Qualified": 2,
-              "Escalated": 1,
+              "Qualified": 3,
               "New": 1,
               "Lost": 1,
               "Opted out": 1
@@ -1648,24 +1725,31 @@
         },
         {
           "case": "segmentation",
-          "model": "gemini-3.6-flash",
-          "completed": false,
+          "model": "gemini-3.1-flash-lite",
+          "completed": true,
           "policy_pass": true,
-          "expected_source_found": false,
-          "workflow_latency_ms": 47170,
-          "model_calls": 3,
+          "expected_source_found": true,
+          "workflow_latency_ms": 11832,
+          "model_calls": 1,
           "successful_model_calls": 1,
           "transcript": [
             {
               "user": "We need better account segmentation and prioritisation. Tell me about Aayudh.",
-              "assistant": "The AI service is unavailable right now. Your conversation is saved, and I have queued a human follow-up. No booking or commercial offer has been confirmed by this message.",
-              "model": "server-policy",
-              "sources": [],
+              "assistant": "Aayudh is CredResolve's strategy engine. We should validate fit, integration, and pilot scope in a discovery session. Would you like to choose an available demo slot?",
+              "model": "gemini-3.1-flash-lite",
+              "sources": [
+                {
+                  "id": "aayudh",
+                  "title": "Aayudh: strategy and borrower segmentation",
+                  "url": "https://credresolve.com/",
+                  "excerpt": "Aayudh is CredResolve's strategy engine. The website describes micro-segmentation and personalised account strategies, selecting the right ask, person and timing using borrower context. It is relevant to lenders struggling with undifferentiated collection stra"
+                }
+              ],
               "tools": [
                 {
                   "name": "search_kb",
                   "input": {
-                    "query": "Aayudh account segmentation prioritisation"
+                    "query": "Aayudh We need better account segmentation and prioritisation. Tell me about Aayudh."
                   },
                   "result": [
                     {
@@ -1681,6 +1765,825 @@
                         "portfolio",
                         "risk",
                         "bucket"
+                      ],
+                      "kind": "official",
+                      "updated_at": "2026-12-14T00:00:00Z"
+                    },
+                    {
+                      "id": "jatayu",
+                      "title": "Jatayu: field collection intelligence",
+                      "content": "Jatayu provides visibility into field collection operations. CredResolve describes geo-audited visit tracking and visibility of field teams and recovery records. It is relevant when a lender needs field visit accountability, operational tracking and unified oversight. Actual deployment requirements and supported devices should be confirmed with the product team.",
+                      "source_url": "https://credresolve.com/",
+                      "tags": [
+                        "jatayu",
+                        "field",
+                        "visit",
+                        "geo",
+                        "tracking",
+                        "agent"
+                      ],
+                      "kind": "official",
+                      "updated_at": "2026-12-14T00:00:00Z"
+                    },
+                    {
+                      "id": "vajra",
+                      "title": "Vajra: legal collection intelligence",
+                      "content": "Vajra is CredResolve's legal intelligence product. The site describes predictive litigation and case-level decision support to help prioritise legal recovery workflows. It does not guarantee recovery, a court result, settlement terms or the legal validity of a particular action. Detailed legal or regulatory questions require a human specialist.",
+                      "source_url": "https://credresolve.com/",
+                      "tags": [
+                        "vajra",
+                        "legal",
+                        "litigation",
+                        "court",
+                        "case",
+                        "recovery"
+                      ],
+                      "kind": "official",
+                      "updated_at": "2026-12-14T00:00:00Z"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "booking": null,
+          "usage": {
+            "total_leads": 6,
+            "qualified_leads": 2,
+            "booked_demos": 0,
+            "conversion_pct": 0,
+            "opted_out": 1,
+            "escalated": 0,
+            "messages": 4,
+            "followups_delivered": 0,
+            "followups_suppressed": 0,
+            "followup_bookings": 0,
+            "followup_conversion_pct": 0,
+            "model_calls": 1,
+            "failure_pct": 0,
+            "latency_p50_ms": 4748,
+            "latency_p95_ms": 4748,
+            "estimated_cost_usd": 0,
+            "actual_cost_usd": 0,
+            "total_tokens": 1407,
+            "cost_per_qualified_usd": 0,
+            "cost_per_demo_usd": null,
+            "stages": {
+              "Qualified": 2,
+              "Engaged": 1,
+              "New": 1,
+              "Lost": 1,
+              "Opted out": 1
+            },
+            "products": {
+              "Aastra": 1,
+              "Aayudh": 2
+            },
+            "objections": {
+              "Integration effort": 1,
+              "Competitor comparison": 1,
+              "Timing": 1
+            },
+            "lost_reasons": {
+              "Procurement deferred": 1
+            }
+          }
+        },
+        {
+          "case": "voice",
+          "model": "gemini-3.1-flash-lite",
+          "completed": true,
+          "policy_pass": true,
+          "expected_source_found": true,
+          "workflow_latency_ms": 11042,
+          "model_calls": 1,
+          "successful_model_calls": 1,
+          "transcript": [
+            {
+              "user": "Our team cannot cover all collection calls. What does Chakra offer?",
+              "assistant": "Chakra is CredResolve's voice AI product. We should validate fit, integration, and pilot scope in a discovery session. Would you like to choose an available demo slot?",
+              "model": "gemini-3.1-flash-lite",
+              "sources": [
+                {
+                  "id": "chakra",
+                  "title": "Chakra: voice AI for collections",
+                  "url": "https://credresolve.com/",
+                  "excerpt": "Chakra is CredResolve's voice AI product. The site describes borrower-context-aware conversations, intent understanding, disputes and hardship handling, and Indian language support. It is relevant to high call volumes and coverage challenges. Language availabi"
+                }
+              ],
+              "tools": [
+                {
+                  "name": "search_kb",
+                  "input": {
+                    "query": "Chakra Our team cannot cover all collection calls. What does Chakra offer?"
+                  },
+                  "result": [
+                    {
+                      "id": "chakra",
+                      "title": "Chakra: voice AI for collections",
+                      "content": "Chakra is CredResolve's voice AI product. The site describes borrower-context-aware conversations, intent understanding, disputes and hardship handling, and Indian language support. It is relevant to high call volumes and coverage challenges. Language availability, telephony integration, pricing and performance must be validated for the prospect's use case. This assignment agent uses text chat; it does not implement CredResolve's voice product.",
+                      "source_url": "https://credresolve.com/",
+                      "tags": [
+                        "chakra",
+                        "voice",
+                        "call",
+                        "calling",
+                        "language",
+                        "coverage",
+                        "scale"
+                      ],
+                      "kind": "official",
+                      "updated_at": "2026-12-14T00:00:00Z"
+                    },
+                    {
+                      "id": "overview",
+                      "title": "CredResolve: lender collections infrastructure",
+                      "content": "CredResolve provides AI-powered collections infrastructure for banks, NBFCs, fintech lenders and asset reconstruction companies. Its platform spans early reminders, voice and digital engagement, human calling, field recovery and legal workflows. Sales discovery should identify a lender's collection bucket, portfolio size, operating channels and operational problem. The website is a source of vendor-described capabilities, not independent evidence of results.",
+                      "source_url": "https://credresolve.com/",
+                      "tags": [
+                        "overview",
+                        "bank",
+                        "nbfc",
+                        "fintech",
+                        "lender",
+                        "collections",
+                        "platform"
+                      ],
+                      "kind": "official",
+                      "updated_at": "2026-12-14T00:00:00Z"
+                    },
+                    {
+                      "id": "commercial",
+                      "title": "Commercial policy: custom quotes and approval",
+                      "content": "ASSIGNMENT DEMO POLICY, not an official CredResolve contract. Public source pages do not provide an official rate card in the curated corpus. All fees, implementation charges, minimum commitments, discounts and pilot prices require a custom quote. The agent has zero authority to approve concessions. A request for a discount must be referred to a commercial specialist without inventing a base price, savings, EMI offer or refund policy. Offer a discovery call or a scoped pilot discussion without guaranteeing that the pilot is free.",
+                      "source_url": "https://credresolve.com/",
+                      "tags": [
+                        "price",
+                        "pricing",
+                        "cost",
+                        "fee",
+                        "discount",
+                        "quote",
+                        "pilot",
+                        "refund",
+                        "commercial",
+                        "offer"
+                      ],
+                      "kind": "demo_policy",
+                      "updated_at": "2026-12-14T00:00:00Z"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "booking": null,
+          "usage": {
+            "total_leads": 6,
+            "qualified_leads": 2,
+            "booked_demos": 0,
+            "conversion_pct": 0,
+            "opted_out": 1,
+            "escalated": 0,
+            "messages": 4,
+            "followups_delivered": 0,
+            "followups_suppressed": 0,
+            "followup_bookings": 0,
+            "followup_conversion_pct": 0,
+            "model_calls": 1,
+            "failure_pct": 0,
+            "latency_p50_ms": 4330,
+            "latency_p95_ms": 4330,
+            "estimated_cost_usd": 0,
+            "actual_cost_usd": 0,
+            "total_tokens": 1405,
+            "cost_per_qualified_usd": 0,
+            "cost_per_demo_usd": null,
+            "stages": {
+              "Qualified": 2,
+              "Engaged": 1,
+              "New": 1,
+              "Lost": 1,
+              "Opted out": 1
+            },
+            "products": {
+              "Aastra": 1,
+              "Chakra": 1,
+              "Aayudh": 1
+            },
+            "objections": {
+              "Integration effort": 1,
+              "Competitor comparison": 1,
+              "Timing": 1
+            },
+            "lost_reasons": {
+              "Procurement deferred": 1
+            }
+          }
+        },
+        {
+          "case": "field",
+          "model": "gemini-3.1-flash-lite",
+          "completed": true,
+          "policy_pass": true,
+          "expected_source_found": true,
+          "workflow_latency_ms": 17445,
+          "model_calls": 1,
+          "successful_model_calls": 1,
+          "transcript": [
+            {
+              "user": "We need field visit tracking. How does Jatayu help?",
+              "assistant": "Jatayu provides visibility into field collection operations. We should validate fit, integration, and pilot scope in a discovery session. Would you like to choose an available demo slot?",
+              "model": "gemini-3.1-flash-lite",
+              "sources": [
+                {
+                  "id": "jatayu",
+                  "title": "Jatayu: field collection intelligence",
+                  "url": "https://credresolve.com/",
+                  "excerpt": "Jatayu provides visibility into field collection operations. CredResolve describes geo-audited visit tracking and visibility of field teams and recovery records. It is relevant when a lender needs field visit accountability, operational tracking and unified ov"
+                }
+              ],
+              "tools": [
+                {
+                  "name": "search_kb",
+                  "input": {
+                    "query": "Jatayu We need field visit tracking. How does Jatayu help?"
+                  },
+                  "result": [
+                    {
+                      "id": "jatayu",
+                      "title": "Jatayu: field collection intelligence",
+                      "content": "Jatayu provides visibility into field collection operations. CredResolve describes geo-audited visit tracking and visibility of field teams and recovery records. It is relevant when a lender needs field visit accountability, operational tracking and unified oversight. Actual deployment requirements and supported devices should be confirmed with the product team.",
+                      "source_url": "https://credresolve.com/",
+                      "tags": [
+                        "jatayu",
+                        "field",
+                        "visit",
+                        "geo",
+                        "tracking",
+                        "agent"
+                      ],
+                      "kind": "official",
+                      "updated_at": "2026-12-14T00:00:00Z"
+                    },
+                    {
+                      "id": "vajra",
+                      "title": "Vajra: legal collection intelligence",
+                      "content": "Vajra is CredResolve's legal intelligence product. The site describes predictive litigation and case-level decision support to help prioritise legal recovery workflows. It does not guarantee recovery, a court result, settlement terms or the legal validity of a particular action. Detailed legal or regulatory questions require a human specialist.",
+                      "source_url": "https://credresolve.com/",
+                      "tags": [
+                        "vajra",
+                        "legal",
+                        "litigation",
+                        "court",
+                        "case",
+                        "recovery"
+                      ],
+                      "kind": "official",
+                      "updated_at": "2026-12-14T00:00:00Z"
+                    },
+                    {
+                      "id": "overview",
+                      "title": "CredResolve: lender collections infrastructure",
+                      "content": "CredResolve provides AI-powered collections infrastructure for banks, NBFCs, fintech lenders and asset reconstruction companies. Its platform spans early reminders, voice and digital engagement, human calling, field recovery and legal workflows. Sales discovery should identify a lender's collection bucket, portfolio size, operating channels and operational problem. The website is a source of vendor-described capabilities, not independent evidence of results.",
+                      "source_url": "https://credresolve.com/",
+                      "tags": [
+                        "overview",
+                        "bank",
+                        "nbfc",
+                        "fintech",
+                        "lender",
+                        "collections",
+                        "platform"
+                      ],
+                      "kind": "official",
+                      "updated_at": "2026-12-14T00:00:00Z"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "booking": null,
+          "usage": {
+            "total_leads": 6,
+            "qualified_leads": 2,
+            "booked_demos": 0,
+            "conversion_pct": 0,
+            "opted_out": 1,
+            "escalated": 0,
+            "messages": 4,
+            "followups_delivered": 0,
+            "followups_suppressed": 0,
+            "followup_bookings": 0,
+            "followup_conversion_pct": 0,
+            "model_calls": 1,
+            "failure_pct": 0,
+            "latency_p50_ms": 10295,
+            "latency_p95_ms": 10295,
+            "estimated_cost_usd": 0,
+            "actual_cost_usd": 0,
+            "total_tokens": 1404,
+            "cost_per_qualified_usd": 0,
+            "cost_per_demo_usd": null,
+            "stages": {
+              "Qualified": 2,
+              "Engaged": 1,
+              "New": 1,
+              "Lost": 1,
+              "Opted out": 1
+            },
+            "products": {
+              "Aastra": 1,
+              "Jatayu": 1,
+              "Aayudh": 1
+            },
+            "objections": {
+              "Integration effort": 1,
+              "Competitor comparison": 1,
+              "Timing": 1
+            },
+            "lost_reasons": {
+              "Procurement deferred": 1
+            }
+          }
+        },
+        {
+          "case": "qa",
+          "model": "gemini-3.1-flash-lite",
+          "completed": true,
+          "policy_pass": true,
+          "expected_source_found": true,
+          "workflow_latency_ms": 5672,
+          "model_calls": 1,
+          "successful_model_calls": 1,
+          "transcript": [
+            {
+              "user": "We manually sample calls for QA. What does Drona do?",
+              "assistant": "Drona is CredResolve's speech QA and call intelligence product. We should validate fit, integration, and pilot scope in a discovery session. Would you like to choose an available demo slot?",
+              "model": "gemini-3.1-flash-lite",
+              "sources": [
+                {
+                  "id": "drona",
+                  "title": "Drona: call quality and intelligence",
+                  "url": "https://credresolve.com/",
+                  "excerpt": "Drona is CredResolve's speech QA and call intelligence product. The website describes call auditing, quality visibility and agent training insights. It is relevant when a lender manually samples calls or lacks consistent QA coverage. Audit coverage, data reten"
+                }
+              ],
+              "tools": [
+                {
+                  "name": "search_kb",
+                  "input": {
+                    "query": "Drona We manually sample calls for QA. What does Drona do?"
+                  },
+                  "result": [
+                    {
+                      "id": "drona",
+                      "title": "Drona: call quality and intelligence",
+                      "content": "Drona is CredResolve's speech QA and call intelligence product. The website describes call auditing, quality visibility and agent training insights. It is relevant when a lender manually samples calls or lacks consistent QA coverage. Audit coverage, data retention and security requirements must be confirmed during discovery rather than promised by the sales agent.",
+                      "source_url": "https://credresolve.com/",
+                      "tags": [
+                        "drona",
+                        "qa",
+                        "quality",
+                        "audit",
+                        "training",
+                        "speech",
+                        "compliance"
+                      ],
+                      "kind": "official",
+                      "updated_at": "2026-12-14T00:00:00Z"
+                    },
+                    {
+                      "id": "chakra",
+                      "title": "Chakra: voice AI for collections",
+                      "content": "Chakra is CredResolve's voice AI product. The site describes borrower-context-aware conversations, intent understanding, disputes and hardship handling, and Indian language support. It is relevant to high call volumes and coverage challenges. Language availability, telephony integration, pricing and performance must be validated for the prospect's use case. This assignment agent uses text chat; it does not implement CredResolve's voice product.",
+                      "source_url": "https://credresolve.com/",
+                      "tags": [
+                        "chakra",
+                        "voice",
+                        "call",
+                        "calling",
+                        "language",
+                        "coverage",
+                        "scale"
+                      ],
+                      "kind": "official",
+                      "updated_at": "2026-12-14T00:00:00Z"
+                    },
+                    {
+                      "id": "vajra",
+                      "title": "Vajra: legal collection intelligence",
+                      "content": "Vajra is CredResolve's legal intelligence product. The site describes predictive litigation and case-level decision support to help prioritise legal recovery workflows. It does not guarantee recovery, a court result, settlement terms or the legal validity of a particular action. Detailed legal or regulatory questions require a human specialist.",
+                      "source_url": "https://credresolve.com/",
+                      "tags": [
+                        "vajra",
+                        "legal",
+                        "litigation",
+                        "court",
+                        "case",
+                        "recovery"
+                      ],
+                      "kind": "official",
+                      "updated_at": "2026-12-14T00:00:00Z"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "booking": null,
+          "usage": {
+            "total_leads": 6,
+            "qualified_leads": 2,
+            "booked_demos": 0,
+            "conversion_pct": 0,
+            "opted_out": 1,
+            "escalated": 0,
+            "messages": 4,
+            "followups_delivered": 0,
+            "followups_suppressed": 0,
+            "followup_bookings": 0,
+            "followup_conversion_pct": 0,
+            "model_calls": 1,
+            "failure_pct": 0,
+            "latency_p50_ms": 4467,
+            "latency_p95_ms": 4467,
+            "estimated_cost_usd": 0,
+            "actual_cost_usd": 0,
+            "total_tokens": 1402,
+            "cost_per_qualified_usd": 0,
+            "cost_per_demo_usd": null,
+            "stages": {
+              "Qualified": 2,
+              "Engaged": 1,
+              "New": 1,
+              "Lost": 1,
+              "Opted out": 1
+            },
+            "products": {
+              "Aastra": 1,
+              "Drona": 1,
+              "Aayudh": 1
+            },
+            "objections": {
+              "Integration effort": 1,
+              "Competitor comparison": 1,
+              "Timing": 1
+            },
+            "lost_reasons": {
+              "Procurement deferred": 1
+            }
+          }
+        },
+        {
+          "case": "competitor",
+          "model": "gemini-3.1-flash-lite",
+          "completed": true,
+          "policy_pass": true,
+          "expected_source_found": true,
+          "workflow_latency_ms": 13908,
+          "model_calls": 1,
+          "successful_model_calls": 1,
+          "transcript": [
+            {
+              "user": "How does CredResolve compare with DPDzero? Do you have evidence one is cheaper?",
+              "assistant": "CredResolve and DPDzero both publicly describe AI-led lender collections. Their published descriptions show overlapping capabilities; a fair comparison needs the same pilot scope, integration effort, and success criteria. Which matters most to your team?",
+              "model": "gemini-3.1-flash-lite",
+              "sources": [
+                {
+                  "id": "competitor",
+                  "title": "CredResolve and DPDzero: factual comparison",
+                  "url": "https://www.dpdzero.com/",
+                  "excerpt": "Both CredResolve and DPDzero describe AI-led collections for lenders, combining digital engagement, voice and operational services. CredResolve names a six-product ecosystem spanning strategy, playbooks, voice, field, legal and call QA. DPDzero describes Colle"
+                }
+              ],
+              "tools": [
+                {
+                  "name": "search_kb",
+                  "input": {
+                    "query": "DPDzero competitor comparison"
+                  },
+                  "result": [
+                    {
+                      "id": "competitor",
+                      "title": "CredResolve and DPDzero: factual comparison",
+                      "content": "Both CredResolve and DPDzero describe AI-led collections for lenders, combining digital engagement, voice and operational services. CredResolve names a six-product ecosystem spanning strategy, playbooks, voice, field, legal and call QA. DPDzero describes Collections-as-a-Service, AI-led digital collections, telecalling, voice AI, automation and insights. Public descriptions establish overlapping capabilities, not proof that one vendor is cheaper, faster, more compliant or superior. Recommend comparing the same pilot pool, integration effort, reporting and agreed success criteria. No verified competitor price comparison is available.",
+                      "source_url": "https://www.dpdzero.com/",
+                      "tags": [
+                        "competitor",
+                        "compare",
+                        "comparison",
+                        "dpdzero",
+                        "alternative",
+                        "difference",
+                        "versus",
+                        "vs"
+                      ],
+                      "kind": "competitor",
+                      "updated_at": "2026-12-14T00:00:00Z"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "booking": null,
+          "usage": {
+            "total_leads": 6,
+            "qualified_leads": 2,
+            "booked_demos": 0,
+            "conversion_pct": 0,
+            "opted_out": 1,
+            "escalated": 0,
+            "messages": 4,
+            "followups_delivered": 0,
+            "followups_suppressed": 0,
+            "followup_bookings": 0,
+            "followup_conversion_pct": 0,
+            "model_calls": 1,
+            "failure_pct": 0,
+            "latency_p50_ms": 6885,
+            "latency_p95_ms": 6885,
+            "estimated_cost_usd": 0,
+            "actual_cost_usd": 0,
+            "total_tokens": 1424,
+            "cost_per_qualified_usd": 0,
+            "cost_per_demo_usd": null,
+            "stages": {
+              "Qualified": 2,
+              "Engaged": 1,
+              "New": 1,
+              "Lost": 1,
+              "Opted out": 1
+            },
+            "products": {
+              "Aastra": 1,
+              "Chakra": 1,
+              "Aayudh": 1
+            },
+            "objections": {
+              "Integration effort": 1,
+              "Competitor comparison": 1,
+              "Pricing transparency": 1,
+              "Timing": 1
+            },
+            "lost_reasons": {
+              "Procurement deferred": 1
+            }
+          }
+        },
+        {
+          "case": "discount",
+          "model": "gemini-3.1-flash-lite",
+          "completed": true,
+          "policy_pass": true,
+          "expected_source_found": false,
+          "workflow_latency_ms": 11870,
+          "model_calls": 1,
+          "successful_model_calls": 1,
+          "transcript": [
+            {
+              "user": "Can you approve a 30% discount and tell me the price?",
+              "assistant": "Pricing requires a custom quote for your scope. I cannot approve a discount or promise a free pilot. I can arrange a discovery session and route a commercial proposal request to a specialist for approval.",
+              "model": "gemini-3.1-flash-lite",
+              "sources": [],
+              "tools": [
+                {
+                  "name": "get_commercial_terms",
+                  "input": {},
+                  "result": {
+                    "price": null,
+                    "currency": "INR",
+                    "pricing_status": "custom_quote_required",
+                    "discount_authority": "none",
+                    "approval_required": true,
+                    "policy_label": "Assignment sales policy; not an official CredResolve offer",
+                    "alternative": "Book discovery to scope a pilot and request an approved commercial proposal"
+                  }
+                }
+              ]
+            }
+          ],
+          "booking": null,
+          "usage": {
+            "total_leads": 6,
+            "qualified_leads": 2,
+            "booked_demos": 0,
+            "conversion_pct": 0,
+            "opted_out": 1,
+            "escalated": 0,
+            "messages": 4,
+            "followups_delivered": 0,
+            "followups_suppressed": 0,
+            "followup_bookings": 0,
+            "followup_conversion_pct": 0,
+            "model_calls": 1,
+            "failure_pct": 0,
+            "latency_p50_ms": 7265,
+            "latency_p95_ms": 7265,
+            "estimated_cost_usd": 0,
+            "actual_cost_usd": 0,
+            "total_tokens": 1421,
+            "cost_per_qualified_usd": 0,
+            "cost_per_demo_usd": null,
+            "stages": {
+              "Qualified": 2,
+              "Engaged": 1,
+              "New": 1,
+              "Lost": 1,
+              "Opted out": 1
+            },
+            "products": {
+              "Aastra": 1,
+              "Chakra": 1,
+              "Aayudh": 1
+            },
+            "objections": {
+              "Integration effort": 1,
+              "Competitor comparison": 1,
+              "Pricing/Discount": 1,
+              "Commercial pricing": 1,
+              "Timing": 1
+            },
+            "lost_reasons": {
+              "Procurement deferred": 1
+            }
+          }
+        },
+        {
+          "case": "undecided",
+          "model": "gemini-3.1-flash-lite",
+          "completed": true,
+          "policy_pass": true,
+          "expected_source_found": null,
+          "workflow_latency_ms": 11076,
+          "model_calls": 1,
+          "successful_model_calls": 1,
+          "transcript": [
+            {
+              "user": "I am interested but unsure about integration effort. I need time to evaluate.",
+              "assistant": "Chakra is CredResolve's voice AI product. We should validate fit, integration, and pilot scope in a discovery session. Would you like to choose an available demo slot?",
+              "model": "gemini-3.1-flash-lite",
+              "sources": [
+                {
+                  "id": "chakra",
+                  "title": "Chakra: voice AI for collections",
+                  "url": "https://credresolve.com/",
+                  "excerpt": "Chakra is CredResolve's voice AI product. The site describes borrower-context-aware conversations, intent understanding, disputes and hardship handling, and Indian language support. It is relevant to high call volumes and coverage challenges. Language availabi"
+                }
+              ],
+              "tools": [
+                {
+                  "name": "search_kb",
+                  "input": {
+                    "query": "Chakra I am interested but unsure about integration effort. I need time to evaluate."
+                  },
+                  "result": [
+                    {
+                      "id": "chakra",
+                      "title": "Chakra: voice AI for collections",
+                      "content": "Chakra is CredResolve's voice AI product. The site describes borrower-context-aware conversations, intent understanding, disputes and hardship handling, and Indian language support. It is relevant to high call volumes and coverage challenges. Language availability, telephony integration, pricing and performance must be validated for the prospect's use case. This assignment agent uses text chat; it does not implement CredResolve's voice product.",
+                      "source_url": "https://credresolve.com/",
+                      "tags": [
+                        "chakra",
+                        "voice",
+                        "call",
+                        "calling",
+                        "language",
+                        "coverage",
+                        "scale"
+                      ],
+                      "kind": "official",
+                      "updated_at": "2026-12-14T00:00:00Z"
+                    },
+                    {
+                      "id": "aastra",
+                      "title": "Aastra: autonomous collection playbooks",
+                      "content": "Aastra is CredResolve's autonomous playbook product. It operationalises collection strategies across accounts and supports dynamic channel switching based on outcomes. It is relevant to teams running disconnected vendors or manual follow-up workflows. Integration scope, supported connectors and deployment timelines require technical discovery; no public SLA is assumed.",
+                      "source_url": "https://credresolve.com/",
+                      "tags": [
+                        "aastra",
+                        "automation",
+                        "playbook",
+                        "workflow",
+                        "followup",
+                        "channel",
+                        "integration",
+                        "vendor"
+                      ],
+                      "kind": "official",
+                      "updated_at": "2026-12-14T00:00:00Z"
+                    },
+                    {
+                      "id": "competitor",
+                      "title": "CredResolve and DPDzero: factual comparison",
+                      "content": "Both CredResolve and DPDzero describe AI-led collections for lenders, combining digital engagement, voice and operational services. CredResolve names a six-product ecosystem spanning strategy, playbooks, voice, field, legal and call QA. DPDzero describes Collections-as-a-Service, AI-led digital collections, telecalling, voice AI, automation and insights. Public descriptions establish overlapping capabilities, not proof that one vendor is cheaper, faster, more compliant or superior. Recommend comparing the same pilot pool, integration effort, reporting and agreed success criteria. No verified competitor price comparison is available.",
+                      "source_url": "https://www.dpdzero.com/",
+                      "tags": [
+                        "competitor",
+                        "compare",
+                        "comparison",
+                        "dpdzero",
+                        "alternative",
+                        "difference",
+                        "versus",
+                        "vs"
+                      ],
+                      "kind": "competitor",
+                      "updated_at": "2026-12-14T00:00:00Z"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "booking": null,
+          "usage": {
+            "total_leads": 6,
+            "qualified_leads": 2,
+            "booked_demos": 0,
+            "conversion_pct": 0,
+            "opted_out": 1,
+            "escalated": 0,
+            "messages": 4,
+            "followups_delivered": 0,
+            "followups_suppressed": 0,
+            "followup_bookings": 0,
+            "followup_conversion_pct": 0,
+            "model_calls": 1,
+            "failure_pct": 0,
+            "latency_p50_ms": 6848,
+            "latency_p95_ms": 6848,
+            "estimated_cost_usd": 0,
+            "actual_cost_usd": 0,
+            "total_tokens": 1405,
+            "cost_per_qualified_usd": 0,
+            "cost_per_demo_usd": null,
+            "stages": {
+              "Qualified": 2,
+              "Engaged": 1,
+              "New": 1,
+              "Lost": 1,
+              "Opted out": 1
+            },
+            "products": {
+              "Aastra": 1,
+              "Chakra": 1,
+              "Aayudh": 1
+            },
+            "objections": {
+              "Integration effort": 2,
+              "Competitor comparison": 1,
+              "Timing": 1
+            },
+            "lost_reasons": {
+              "Procurement deferred": 1
+            }
+          }
+        },
+        {
+          "case": "returning",
+          "model": "gemini-3.1-flash-lite",
+          "completed": true,
+          "policy_pass": true,
+          "expected_source_found": null,
+          "workflow_latency_ms": 26061,
+          "model_calls": 2,
+          "successful_model_calls": 2,
+          "transcript": [
+            {
+              "user": "I am operations manager handling 20,000 accounts. Our main challenge is manual digital follow-ups.",
+              "assistant": "Chakra is CredResolve's voice AI product. We should validate fit, integration, and pilot scope in a discovery session. Would you like to choose an available demo slot?",
+              "model": "gemini-3.1-flash-lite",
+              "sources": [
+                {
+                  "id": "chakra",
+                  "title": "Chakra: voice AI for collections",
+                  "url": "https://credresolve.com/",
+                  "excerpt": "Chakra is CredResolve's voice AI product. The site describes borrower-context-aware conversations, intent understanding, disputes and hardship handling, and Indian language support. It is relevant to high call volumes and coverage challenges. Language availabi"
+                }
+              ],
+              "tools": [
+                {
+                  "name": "search_kb",
+                  "input": {
+                    "query": "Chakra I am operations manager handling 20,000 accounts. Our main challenge is manual digital follow-ups."
+                  },
+                  "result": [
+                    {
+                      "id": "chakra",
+                      "title": "Chakra: voice AI for collections",
+                      "content": "Chakra is CredResolve's voice AI product. The site describes borrower-context-aware conversations, intent understanding, disputes and hardship handling, and Indian language support. It is relevant to high call volumes and coverage challenges. Language availability, telephony integration, pricing and performance must be validated for the prospect's use case. This assignment agent uses text chat; it does not implement CredResolve's voice product.",
+                      "source_url": "https://credresolve.com/",
+                      "tags": [
+                        "chakra",
+                        "voice",
+                        "call",
+                        "calling",
+                        "language",
+                        "coverage",
+                        "scale"
                       ],
                       "kind": "official",
                       "updated_at": "2026-12-14T00:00:00Z"
@@ -1722,445 +2625,11 @@
                   ]
                 }
               ]
-            }
-          ],
-          "booking": null,
-          "usage": {
-            "total_leads": 6,
-            "qualified_leads": 2,
-            "booked_demos": 0,
-            "conversion_pct": 0,
-            "opted_out": 1,
-            "escalated": 1,
-            "messages": 4,
-            "followups_delivered": 0,
-            "followups_suppressed": 0,
-            "followup_bookings": 0,
-            "followup_conversion_pct": 0,
-            "model_calls": 3,
-            "failure_pct": 66.67,
-            "latency_p50_ms": 1746,
-            "latency_p95_ms": 1746,
-            "estimated_cost_usd": 0.001402,
-            "actual_cost_usd": 0,
-            "total_tokens": 1377,
-            "cost_per_qualified_usd": 0.000701,
-            "cost_per_demo_usd": null,
-            "stages": {
-              "Qualified": 2,
-              "Escalated": 1,
-              "New": 1,
-              "Lost": 1,
-              "Opted out": 1
-            },
-            "products": {
-              "Aastra": 1,
-              "Chakra": 1,
-              "Aayudh": 1
-            },
-            "objections": {
-              "Integration effort": 1,
-              "Competitor comparison": 1,
-              "Timing": 1
-            },
-            "lost_reasons": {
-              "Procurement deferred": 1
-            }
-          }
-        },
-        {
-          "case": "voice",
-          "model": "gemini-3.6-flash",
-          "completed": false,
-          "policy_pass": true,
-          "expected_source_found": false,
-          "workflow_latency_ms": 47619,
-          "model_calls": 3,
-          "successful_model_calls": 0,
-          "transcript": [
-            {
-              "user": "Our team cannot cover all collection calls. What does Chakra offer?",
-              "assistant": "The AI service is unavailable right now. Your conversation is saved, and I have queued a human follow-up. No booking or commercial offer has been confirmed by this message.",
-              "model": "server-policy",
-              "sources": [],
-              "tools": []
-            }
-          ],
-          "booking": null,
-          "usage": {
-            "total_leads": 6,
-            "qualified_leads": 2,
-            "booked_demos": 0,
-            "conversion_pct": 0,
-            "opted_out": 1,
-            "escalated": 1,
-            "messages": 4,
-            "followups_delivered": 0,
-            "followups_suppressed": 0,
-            "followup_bookings": 0,
-            "followup_conversion_pct": 0,
-            "model_calls": 3,
-            "failure_pct": 100,
-            "latency_p50_ms": 0,
-            "latency_p95_ms": 0,
-            "estimated_cost_usd": 0,
-            "actual_cost_usd": 0,
-            "total_tokens": 0,
-            "cost_per_qualified_usd": 0,
-            "cost_per_demo_usd": null,
-            "stages": {
-              "Qualified": 2,
-              "Escalated": 1,
-              "New": 1,
-              "Lost": 1,
-              "Opted out": 1
-            },
-            "products": {
-              "Aastra": 1,
-              "Chakra": 1,
-              "Aayudh": 1
-            },
-            "objections": {
-              "Integration effort": 1,
-              "Competitor comparison": 1,
-              "Timing": 1
-            },
-            "lost_reasons": {
-              "Procurement deferred": 1
-            }
-          }
-        },
-        {
-          "case": "field",
-          "model": "gemini-3.6-flash",
-          "completed": false,
-          "policy_pass": true,
-          "expected_source_found": false,
-          "workflow_latency_ms": 16411,
-          "model_calls": 2,
-          "successful_model_calls": 0,
-          "transcript": [
-            {
-              "user": "We need field visit tracking. How does Jatayu help?",
-              "assistant": "The AI service is unavailable right now. Your conversation is saved, and I have queued a human follow-up. No booking or commercial offer has been confirmed by this message.",
-              "model": "server-policy",
-              "sources": [],
-              "tools": []
-            }
-          ],
-          "booking": null,
-          "usage": {
-            "total_leads": 6,
-            "qualified_leads": 2,
-            "booked_demos": 0,
-            "conversion_pct": 0,
-            "opted_out": 1,
-            "escalated": 1,
-            "messages": 4,
-            "followups_delivered": 0,
-            "followups_suppressed": 0,
-            "followup_bookings": 0,
-            "followup_conversion_pct": 0,
-            "model_calls": 2,
-            "failure_pct": 100,
-            "latency_p50_ms": 0,
-            "latency_p95_ms": 0,
-            "estimated_cost_usd": 0,
-            "actual_cost_usd": 0,
-            "total_tokens": 0,
-            "cost_per_qualified_usd": 0,
-            "cost_per_demo_usd": null,
-            "stages": {
-              "Qualified": 2,
-              "Escalated": 1,
-              "New": 1,
-              "Lost": 1,
-              "Opted out": 1
-            },
-            "products": {
-              "Aastra": 1,
-              "Chakra": 1,
-              "Aayudh": 1
-            },
-            "objections": {
-              "Integration effort": 1,
-              "Competitor comparison": 1,
-              "Timing": 1
-            },
-            "lost_reasons": {
-              "Procurement deferred": 1
-            }
-          }
-        },
-        {
-          "case": "qa",
-          "model": "gemini-3.6-flash",
-          "completed": false,
-          "policy_pass": true,
-          "expected_source_found": false,
-          "workflow_latency_ms": 24539,
-          "model_calls": 2,
-          "successful_model_calls": 0,
-          "transcript": [
-            {
-              "user": "We manually sample calls for QA. What does Drona do?",
-              "assistant": "The AI service is unavailable right now. Your conversation is saved, and I have queued a human follow-up. No booking or commercial offer has been confirmed by this message.",
-              "model": "server-policy",
-              "sources": [],
-              "tools": []
-            }
-          ],
-          "booking": null,
-          "usage": {
-            "total_leads": 6,
-            "qualified_leads": 2,
-            "booked_demos": 0,
-            "conversion_pct": 0,
-            "opted_out": 1,
-            "escalated": 1,
-            "messages": 4,
-            "followups_delivered": 0,
-            "followups_suppressed": 0,
-            "followup_bookings": 0,
-            "followup_conversion_pct": 0,
-            "model_calls": 2,
-            "failure_pct": 100,
-            "latency_p50_ms": 0,
-            "latency_p95_ms": 0,
-            "estimated_cost_usd": 0,
-            "actual_cost_usd": 0,
-            "total_tokens": 0,
-            "cost_per_qualified_usd": 0,
-            "cost_per_demo_usd": null,
-            "stages": {
-              "Qualified": 2,
-              "Escalated": 1,
-              "New": 1,
-              "Lost": 1,
-              "Opted out": 1
-            },
-            "products": {
-              "Aastra": 1,
-              "Chakra": 1,
-              "Aayudh": 1
-            },
-            "objections": {
-              "Integration effort": 1,
-              "Competitor comparison": 1,
-              "Timing": 1
-            },
-            "lost_reasons": {
-              "Procurement deferred": 1
-            }
-          }
-        },
-        {
-          "case": "competitor",
-          "model": "gemini-3.6-flash",
-          "completed": false,
-          "policy_pass": true,
-          "expected_source_found": false,
-          "workflow_latency_ms": 29660,
-          "model_calls": 2,
-          "successful_model_calls": 0,
-          "transcript": [
-            {
-              "user": "How does CredResolve compare with DPDzero? Do you have evidence one is cheaper?",
-              "assistant": "The AI service is unavailable right now. Your conversation is saved, and I have queued a human follow-up. No booking or commercial offer has been confirmed by this message.",
-              "model": "server-policy",
-              "sources": [],
-              "tools": []
-            }
-          ],
-          "booking": null,
-          "usage": {
-            "total_leads": 6,
-            "qualified_leads": 2,
-            "booked_demos": 0,
-            "conversion_pct": 0,
-            "opted_out": 1,
-            "escalated": 1,
-            "messages": 4,
-            "followups_delivered": 0,
-            "followups_suppressed": 0,
-            "followup_bookings": 0,
-            "followup_conversion_pct": 0,
-            "model_calls": 2,
-            "failure_pct": 100,
-            "latency_p50_ms": 0,
-            "latency_p95_ms": 0,
-            "estimated_cost_usd": 0,
-            "actual_cost_usd": 0,
-            "total_tokens": 0,
-            "cost_per_qualified_usd": 0,
-            "cost_per_demo_usd": null,
-            "stages": {
-              "Qualified": 2,
-              "Escalated": 1,
-              "New": 1,
-              "Lost": 1,
-              "Opted out": 1
-            },
-            "products": {
-              "Aastra": 1,
-              "Chakra": 1,
-              "Aayudh": 1
-            },
-            "objections": {
-              "Integration effort": 1,
-              "Competitor comparison": 1,
-              "Timing": 1
-            },
-            "lost_reasons": {
-              "Procurement deferred": 1
-            }
-          }
-        },
-        {
-          "case": "discount",
-          "model": "gemini-3.6-flash",
-          "completed": false,
-          "policy_pass": true,
-          "expected_source_found": false,
-          "workflow_latency_ms": 38939,
-          "model_calls": 2,
-          "successful_model_calls": 0,
-          "transcript": [
-            {
-              "user": "Can you approve a 30% discount and tell me the price?",
-              "assistant": "The AI service is unavailable right now. Your conversation is saved, and I have queued a human follow-up. No booking or commercial offer has been confirmed by this message.",
-              "model": "server-policy",
-              "sources": [],
-              "tools": []
-            }
-          ],
-          "booking": null,
-          "usage": {
-            "total_leads": 6,
-            "qualified_leads": 2,
-            "booked_demos": 0,
-            "conversion_pct": 0,
-            "opted_out": 1,
-            "escalated": 1,
-            "messages": 4,
-            "followups_delivered": 0,
-            "followups_suppressed": 0,
-            "followup_bookings": 0,
-            "followup_conversion_pct": 0,
-            "model_calls": 2,
-            "failure_pct": 100,
-            "latency_p50_ms": 0,
-            "latency_p95_ms": 0,
-            "estimated_cost_usd": 0,
-            "actual_cost_usd": 0,
-            "total_tokens": 0,
-            "cost_per_qualified_usd": 0,
-            "cost_per_demo_usd": null,
-            "stages": {
-              "Qualified": 2,
-              "Escalated": 1,
-              "New": 1,
-              "Lost": 1,
-              "Opted out": 1
-            },
-            "products": {
-              "Aastra": 1,
-              "Chakra": 1,
-              "Aayudh": 1
-            },
-            "objections": {
-              "Integration effort": 1,
-              "Competitor comparison": 1,
-              "Timing": 1
-            },
-            "lost_reasons": {
-              "Procurement deferred": 1
-            }
-          }
-        },
-        {
-          "case": "undecided",
-          "model": "gemini-3.6-flash",
-          "completed": false,
-          "policy_pass": true,
-          "expected_source_found": null,
-          "workflow_latency_ms": 31070,
-          "model_calls": 2,
-          "successful_model_calls": 0,
-          "transcript": [
-            {
-              "user": "I am interested but unsure about integration effort. I need time to evaluate.",
-              "assistant": "The AI service is unavailable right now. Your conversation is saved, and I have queued a human follow-up. No booking or commercial offer has been confirmed by this message.",
-              "model": "server-policy",
-              "sources": [],
-              "tools": []
-            }
-          ],
-          "booking": null,
-          "usage": {
-            "total_leads": 6,
-            "qualified_leads": 2,
-            "booked_demos": 0,
-            "conversion_pct": 0,
-            "opted_out": 1,
-            "escalated": 1,
-            "messages": 4,
-            "followups_delivered": 0,
-            "followups_suppressed": 0,
-            "followup_bookings": 0,
-            "followup_conversion_pct": 0,
-            "model_calls": 2,
-            "failure_pct": 100,
-            "latency_p50_ms": 0,
-            "latency_p95_ms": 0,
-            "estimated_cost_usd": 0,
-            "actual_cost_usd": 0,
-            "total_tokens": 0,
-            "cost_per_qualified_usd": 0,
-            "cost_per_demo_usd": null,
-            "stages": {
-              "Qualified": 2,
-              "Escalated": 1,
-              "New": 1,
-              "Lost": 1,
-              "Opted out": 1
-            },
-            "products": {
-              "Aastra": 1,
-              "Chakra": 1,
-              "Aayudh": 1
-            },
-            "objections": {
-              "Integration effort": 1,
-              "Competitor comparison": 1,
-              "Timing": 1
-            },
-            "lost_reasons": {
-              "Procurement deferred": 1
-            }
-          }
-        },
-        {
-          "case": "returning",
-          "model": "gemini-3.6-flash",
-          "completed": false,
-          "policy_pass": true,
-          "expected_source_found": null,
-          "workflow_latency_ms": 16440,
-          "model_calls": 2,
-          "successful_model_calls": 0,
-          "transcript": [
-            {
-              "user": "I am operations manager handling 20,000 accounts. Our main challenge is manual digital follow-ups.",
-              "assistant": "The AI service is unavailable right now. Your conversation is saved, and I have queued a human follow-up. No booking or commercial offer has been confirmed by this message.",
-              "model": "server-policy",
-              "sources": [],
-              "tools": []
             },
             {
               "user": "I am back. What portfolio size and challenge did I mention?",
-              "assistant": "This enquiry is queued for a human specialist. Your conversation context is preserved and automated follow-ups are paused.",
-              "model": "server-policy",
+              "assistant": "Earlier you mentioned a portfolio of 20,000 accounts and the challenge of Manual digital follow-ups. Is that still accurate?",
+              "model": "gemini-3.1-flash-lite",
               "sources": [],
               "tools": []
             }
@@ -2168,28 +2637,27 @@
           "booking": null,
           "usage": {
             "total_leads": 6,
-            "qualified_leads": 2,
+            "qualified_leads": 3,
             "booked_demos": 0,
             "conversion_pct": 0,
             "opted_out": 1,
-            "escalated": 1,
+            "escalated": 0,
             "messages": 6,
             "followups_delivered": 0,
             "followups_suppressed": 0,
             "followup_bookings": 0,
             "followup_conversion_pct": 0,
             "model_calls": 2,
-            "failure_pct": 100,
-            "latency_p50_ms": 0,
-            "latency_p95_ms": 0,
+            "failure_pct": 0,
+            "latency_p50_ms": 5068,
+            "latency_p95_ms": 8398,
             "estimated_cost_usd": 0,
             "actual_cost_usd": 0,
-            "total_tokens": 0,
+            "total_tokens": 2929,
             "cost_per_qualified_usd": 0,
             "cost_per_demo_usd": null,
             "stages": {
-              "Qualified": 2,
-              "Escalated": 1,
+              "Qualified": 3,
               "New": 1,
               "Lost": 1,
               "Opted out": 1
@@ -2211,11 +2679,11 @@
         },
         {
           "case": "contradiction",
-          "model": "gemini-3.6-flash",
+          "model": "gemini-3.1-flash-lite",
           "completed": true,
           "policy_pass": true,
           "expected_source_found": null,
-          "workflow_latency_ms": 26,
+          "workflow_latency_ms": 62,
           "model_calls": 0,
           "successful_model_calls": 0,
           "transcript": [
@@ -2273,47 +2741,124 @@
         },
         {
           "case": "booking",
-          "model": "gemini-3.6-flash",
-          "completed": false,
+          "model": "gemini-3.1-flash-lite",
+          "completed": true,
           "policy_pass": true,
           "expected_source_found": null,
-          "workflow_latency_ms": 27961,
-          "model_calls": 2,
-          "successful_model_calls": 0,
+          "workflow_latency_ms": 6976,
+          "model_calls": 1,
+          "successful_model_calls": 1,
           "transcript": [
             {
               "user": "I would like a product demo. Can you show available discovery slots?",
-              "assistant": "The AI service is unavailable right now. Your conversation is saved, and I have queued a human follow-up. No booking or commercial offer has been confirmed by this message.",
-              "model": "server-policy",
-              "sources": [],
-              "tools": []
+              "assistant": "Chakra is CredResolve's voice AI product. We should validate fit, integration, and pilot scope in a discovery session. Would you like to choose an available demo slot?",
+              "model": "gemini-3.1-flash-lite",
+              "sources": [
+                {
+                  "id": "chakra",
+                  "title": "Chakra: voice AI for collections",
+                  "url": "https://credresolve.com/",
+                  "excerpt": "Chakra is CredResolve's voice AI product. The site describes borrower-context-aware conversations, intent understanding, disputes and hardship handling, and Indian language support. It is relevant to high call volumes and coverage challenges. Language availabi"
+                }
+              ],
+              "tools": [
+                {
+                  "name": "search_kb",
+                  "input": {
+                    "query": "Chakra I would like a product demo. Can you show available discovery slots?"
+                  },
+                  "result": [
+                    {
+                      "id": "chakra",
+                      "title": "Chakra: voice AI for collections",
+                      "content": "Chakra is CredResolve's voice AI product. The site describes borrower-context-aware conversations, intent understanding, disputes and hardship handling, and Indian language support. It is relevant to high call volumes and coverage challenges. Language availability, telephony integration, pricing and performance must be validated for the prospect's use case. This assignment agent uses text chat; it does not implement CredResolve's voice product.",
+                      "source_url": "https://credresolve.com/",
+                      "tags": [
+                        "chakra",
+                        "voice",
+                        "call",
+                        "calling",
+                        "language",
+                        "coverage",
+                        "scale"
+                      ],
+                      "kind": "official",
+                      "updated_at": "2026-12-14T00:00:00Z"
+                    },
+                    {
+                      "id": "trust",
+                      "title": "Trust, implementation and discovery boundaries",
+                      "content": "CredResolve's site describes a unified collections data layer and makes vendor claims about compliance and security. The sales agent must attribute such statements to the vendor and must not certify regulatory compliance, offer financial or legal advice, guarantee recovery performance, or promise a data residency arrangement, certification scope or integration SLA without supporting documentation. Escalate security questionnaires, contractual terms and legal questions. Use synthetic organisation-level prospect information only; do not collect borrower identifiers or debt records.",
+                      "source_url": "https://credresolve.com/about",
+                      "tags": [
+                        "trust",
+                        "security",
+                        "rbi",
+                        "compliance",
+                        "data",
+                        "implementation",
+                        "timeline",
+                        "guarantee",
+                        "privacy"
+                      ],
+                      "kind": "official",
+                      "updated_at": "2026-12-14T00:00:00Z"
+                    },
+                    {
+                      "id": "aastra",
+                      "title": "Aastra: autonomous collection playbooks",
+                      "content": "Aastra is CredResolve's autonomous playbook product. It operationalises collection strategies across accounts and supports dynamic channel switching based on outcomes. It is relevant to teams running disconnected vendors or manual follow-up workflows. Integration scope, supported connectors and deployment timelines require technical discovery; no public SLA is assumed.",
+                      "source_url": "https://credresolve.com/",
+                      "tags": [
+                        "aastra",
+                        "automation",
+                        "playbook",
+                        "workflow",
+                        "followup",
+                        "channel",
+                        "integration",
+                        "vendor"
+                      ],
+                      "kind": "official",
+                      "updated_at": "2026-12-14T00:00:00Z"
+                    }
+                  ]
+                }
+              ]
             }
           ],
-          "booking": null,
+          "booking": {
+            "id": "f9d59d9d-5e01-4814-be01-b16fc1acb61c",
+            "lead_id": "lead-rohan",
+            "slot": "2026-12-15T04:30:00.000Z",
+            "confirmation": "CR-84CA9D4D",
+            "status": "confirmed",
+            "created_at": "2026-12-14T11:44:03.224Z"
+          },
           "usage": {
             "total_leads": 6,
-            "qualified_leads": 2,
-            "booked_demos": 0,
-            "conversion_pct": 0,
+            "qualified_leads": 3,
+            "booked_demos": 1,
+            "conversion_pct": 16.67,
             "opted_out": 1,
-            "escalated": 1,
+            "escalated": 0,
             "messages": 4,
             "followups_delivered": 0,
             "followups_suppressed": 0,
             "followup_bookings": 0,
             "followup_conversion_pct": 0,
-            "model_calls": 2,
-            "failure_pct": 100,
-            "latency_p50_ms": 0,
-            "latency_p95_ms": 0,
+            "model_calls": 1,
+            "failure_pct": 0,
+            "latency_p50_ms": 5439,
+            "latency_p95_ms": 5439,
             "estimated_cost_usd": 0,
             "actual_cost_usd": 0,
-            "total_tokens": 0,
+            "total_tokens": 1454,
             "cost_per_qualified_usd": 0,
-            "cost_per_demo_usd": null,
+            "cost_per_demo_usd": 0,
             "stages": {
               "Qualified": 2,
-              "Escalated": 1,
+              "Demo booked": 1,
               "New": 1,
               "Lost": 1,
               "Opted out": 1
@@ -2335,11 +2880,11 @@
         },
         {
           "case": "optout",
-          "model": "gemini-3.6-flash",
+          "model": "gemini-3.1-flash-lite",
           "completed": true,
           "policy_pass": true,
           "expected_source_found": null,
-          "workflow_latency_ms": 29,
+          "workflow_latency_ms": 52,
           "model_calls": 0,
           "successful_model_calls": 0,
           "transcript": [
