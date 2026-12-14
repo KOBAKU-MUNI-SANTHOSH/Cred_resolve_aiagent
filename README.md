@@ -42,7 +42,7 @@ Meaningful phases: foundation; lead-to-demo flow; follow-ups and reporting; eval
 
 ## Verification and evidence
 
-The production deployment was checked on **14 December 2026** at commit [`76339f8`](https://github.com/KOBAKU-MUNI-SANTHOSH/Cred_resolve_aiagent/commit/76339f8ee692cb2474f9ea04020fc2d5e6645c7f), tagged [`v1.0-submission`](https://github.com/KOBAKU-MUNI-SANTHOSH/Cred_resolve_aiagent/tree/v1.0-submission). Vercel showed the deployment ready and GitHub application checks passed. The live manager inbox showed a daily report from **7 synthetic leads and 1 confirmed discovery booking**. A booking confirmation, model fallback, human handoff, opt-out suppression, and persisted state were exercised in the live app. See the [production smoke record](docs/results/live-smoke.md) for the exact observations and limits.
+The production deployment was checked on **14 December 2026** at the tagged [`v1.0-submission`](https://github.com/KOBAKU-MUNI-SANTHOSH/Cred_resolve_aiagent/tree/v1.0-submission) build. Vercel showed the deployment ready and GitHub application checks passed. The live manager inbox showed a daily report from **7 synthetic leads and 1 confirmed discovery booking**. A booking confirmation, model fallback, human handoff, opt-out suppression, and persisted state were exercised in the live app. See the [production smoke record](docs/results/live-smoke.md) for the exact observations and limits.
 
 ```powershell
 npm run typecheck
