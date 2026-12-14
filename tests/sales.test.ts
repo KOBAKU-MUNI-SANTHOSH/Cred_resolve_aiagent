@@ -17,6 +17,7 @@ import {
   qualificationScore,
   isWithinHours,
   hasContradiction,
+  confirmsExactSlot,
 } from "../src/lib/policy";
 import {
   metrics,
@@ -35,6 +36,17 @@ import type {
   LlmCall,
 } from "../src/lib/types";
 process.env.ALLOW_SIMULATION = "true";
+test("chat booking confirmation must identify the actual day and time", () => {
+  const now = new Date("2026-12-14T10:00:00Z");
+  const slot = "2026-12-15T08:30:00.000Z";
+  assert.equal(confirmsExactSlot("Yes, book tomorrow 2 pm", slot, now), true);
+  assert.equal(confirmsExactSlot("Yes, book tomorrow 4 pm", slot, now), false);
+  assert.equal(confirmsExactSlot("Yes, tomorrow", slot, now), false);
+  assert.equal(
+    confirmsExactSlot("Can you list tomorrow's slots?", slot, now),
+    false,
+  );
+});
 function store() {
   return new Store(
     path.join(

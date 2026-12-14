@@ -1,0 +1,45 @@
+# Evaluation and reliability
+
+## What is measured
+
+The committed regression suite exercises real domain functions and persistence using isolated local stores. Deterministic conversation fixtures use an **explicit simulator**, not mocked results presented as Gemini measurements. Live Gemini model performance and production PostgreSQL retrieval have separate commands and result files.
+
+| Evaluation                                                     | Command                     | Evidence                                                                          |
+| -------------------------------------------------------------- | --------------------------- | --------------------------------------------------------------------------------- |
+| Policy, booking, worker, reporting, auth and memory regression | `npm test`                  | Terminal results; no external credentials                                         |
+| Local lexical retrieval, 12 labelled queries                   | `npm run evaluate`          | `results/retrieval-local.json`                                                    |
+| Production PostgreSQL retrieval, same 12 queries               | `npm run evaluate:postgres` | `results/retrieval-postgres.json` when run against a seeded database              |
+| Two-model live comparison, same 12 workflows                   | `npm run benchmark`         | `results/model-benchmark.json`, complete transcripts and usage                    |
+| Public deployed application                                    | Browser walkthrough         | Must be verified after deployment; local results do not establish cloud readiness |
+
+The initial local retrieval run achieved 12/12 expected-source hits in the top three on a small, product-term-heavy test set. This is a smoke benchmark, not a broad retrieval quality claim. Live model or production retrieval numbers must only be reported after their respective files are generated successfully.
+
+## Mandatory demonstration coverage
+
+1. Interested but undecided: preserve the concern and schedule a contextual follow-up.
+2. Competitor comparison: retrieve the DPDzero document and avoid unsupported superiority or price comparisons.
+3. Unauthorised discount: call commercial policy, refuse approval and offer scoped discovery or specialist review.
+4. Returning prospect: recreate the persistence adapter and verify saved facts and transcript.
+5. Incomplete or contradictory information: ask for missing context; conflicting portfolio figures preserve the earlier value until corrected.
+6. External failure: a primary-only fault exercises real configured fallback; all-fail saves the exchange and creates a human review item.
+7. No further communication: opt-out runs before any model call and cancels work across simulated channels; the final delivery transaction rechecks it.
+
+Additional regression cases cover email deduplication without consent restoration, booking collisions and retries, arbitrary/past slots, chat request retries, quiet hours, worker repeat execution, report idempotency and arithmetic, session signatures, scheduler secrets and cross-origin writes.
+
+## Live benchmark interpretation
+
+The benchmark executes twelve identical workflows for each configured model, including a short two-turn returning-prospect case. Each model gets isolated local data; retries stay on the candidate model for fair attribution. Workflow latency includes tools and server-policy-only cases. Those cases are distinguishable by zero model calls. Model-call latency and costs are available in recorded usage. Source checks, task completion and commercial-policy checks are objective signals; they are not a complete conversation-quality score.
+
+Review each transcript manually for factual correctness, relevance, qualification, objection acknowledgement, source support and truthful action claims. Record disagreements instead of inventing an LLM-judge agreement metric. The sample is too small to infer real business conversion or customer satisfaction.
+
+## Observed improvement iteration
+
+During the actual browser walkthrough, sending a prospect message returned **Cross-origin write blocked** even though the page and request were both served from localhost. The original check compared the browser Origin to Next.js's internal bind URL (`0.0.0.0`), which differed from the public Host (`localhost`).
+
+The correction validates the parsed Origin against the actual incoming Host. A regression now reproduces that reverse-proxy situation and verifies acceptance, while foreign or malformed Origins remain rejected. This is a concrete observed failure and fix; no hallucination-rate improvement is claimed from it.
+
+An additional policy review tightened opt-out detection so ordinary questions such as “How can we stop manual follow-ups?” do not silently unsubscribe a prospect. Explicit “STOP” and “stop contacting me” remain immediate opt-outs.
+
+## Monitoring and feedback
+
+Each conversation records tool activity, source IDs, prompt version, intent, sentiment, stage and qualification score. Every model attempt records timing, tokens and failure state. Escalations and blocked outputs enter the review queue. The operator marks correctness and leaves a note; those labels and transcripts are inputs to a subsequent regression-case update. Prompt versions live in source control. There is no claim of autonomous model fine-tuning or self-improvement.

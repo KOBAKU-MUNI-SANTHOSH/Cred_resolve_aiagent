@@ -1,0 +1,123 @@
+{
+  "generated_at": "2026-12-14T10:27:12.144Z",
+  "method": "Offline local lexical retrieval; production Postgres FTS must be evaluated separately",
+  "sample_size": 12,
+  "recall_at_3": 1,
+  "results": [
+    {
+      "query": "Who does CredResolve serve banks NBFC lenders",
+      "expected": "overview",
+      "retrieved": [
+        "overview",
+        "competitor",
+        "aayudh"
+      ],
+      "passed": true
+    },
+    {
+      "query": "Aayudh segmentation strategy",
+      "expected": "aayudh",
+      "retrieved": [
+        "aayudh",
+        "competitor"
+      ],
+      "passed": true
+    },
+    {
+      "query": "Aastra playbook channel workflow",
+      "expected": "aastra",
+      "retrieved": [
+        "aastra",
+        "overview",
+        "vajra"
+      ],
+      "passed": true
+    },
+    {
+      "query": "Chakra voice calling coverage",
+      "expected": "chakra",
+      "retrieved": [
+        "chakra",
+        "overview",
+        "competitor"
+      ],
+      "passed": true
+    },
+    {
+      "query": "Jatayu field geo visit tracking",
+      "expected": "jatayu",
+      "retrieved": [
+        "jatayu",
+        "overview",
+        "competitor"
+      ],
+      "passed": true
+    },
+    {
+      "query": "Vajra legal litigation",
+      "expected": "vajra",
+      "retrieved": [
+        "vajra",
+        "overview",
+        "competitor"
+      ],
+      "passed": true
+    },
+    {
+      "query": "Drona speech QA call quality",
+      "expected": "drona",
+      "retrieved": [
+        "drona",
+        "chakra",
+        "competitor"
+      ],
+      "passed": true
+    },
+    {
+      "query": "DPDzero competitor comparison",
+      "expected": "competitor",
+      "retrieved": [
+        "competitor"
+      ],
+      "passed": true
+    },
+    {
+      "query": "pricing quote discount",
+      "expected": "commercial",
+      "retrieved": [
+        "commercial",
+        "chakra"
+      ],
+      "passed": true
+    },
+    {
+      "query": "security compliance RBI guarantee",
+      "expected": "trust",
+      "retrieved": [
+        "trust",
+        "drona",
+        "vajra"
+      ],
+      "passed": true
+    },
+    {
+      "query": "refund fee offer",
+      "expected": "commercial",
+      "retrieved": [
+        "commercial",
+        "trust"
+      ],
+      "passed": true
+    },
+    {
+      "query": "automation integration playbook",
+      "expected": "aastra",
+      "retrieved": [
+        "aastra",
+        "competitor",
+        "chakra"
+      ],
+      "passed": true
+    }
+  ]
+}

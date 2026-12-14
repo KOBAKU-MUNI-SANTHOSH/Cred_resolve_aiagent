@@ -8,3 +8,4 @@ coverage/
 *.tsbuildinfo
 npm-debug.log*
 tmp/
+docs/results/benchmark-progress.json

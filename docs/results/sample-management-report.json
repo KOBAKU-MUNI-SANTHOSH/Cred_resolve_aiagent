@@ -1,0 +1,67 @@
+{
+  "id": "daily-2026-12-14",
+  "report_date": "2026-12-14",
+  "metrics": {
+    "total_leads": 6,
+    "qualified_leads": 2,
+    "booked_demos": 0,
+    "conversion_pct": 0,
+    "opted_out": 1,
+    "escalated": 0,
+    "messages": 2,
+    "followups_delivered": 0,
+    "followups_suppressed": 0,
+    "followup_bookings": 0,
+    "followup_conversion_pct": 0,
+    "model_calls": 0,
+    "failure_pct": 0,
+    "latency_p50_ms": 0,
+    "latency_p95_ms": 0,
+    "estimated_cost_usd": 0,
+    "actual_cost_usd": 0,
+    "total_tokens": 0,
+    "cost_per_qualified_usd": 0,
+    "cost_per_demo_usd": null,
+    "stages": {
+      "Qualified": 2,
+      "Engaged": 1,
+      "New": 1,
+      "Lost": 1,
+      "Opted out": 1
+    },
+    "products": {
+      "Aastra": 1,
+      "Chakra": 1,
+      "Aayudh": 1
+    },
+    "objections": {
+      "Integration effort": 1,
+      "Competitor comparison": 1,
+      "Timing": 1
+    },
+    "lost_reasons": {
+      "Procurement deferred": 1
+    }
+  },
+  "narrative": "This synthetic prospect dataset contains 6 leads and 0 confirmed discovery bookings. 2 leads meet the qualification threshold. These are demo outcomes, not revenue or recovered debt.",
+  "recommendations": [
+    {
+      "text": "Prioritise qualified prospects with unresolved objections for a scoped discovery conversation.",
+      "metric": "qualified_leads",
+      "value": 2
+    },
+    {
+      "text": "Review handoffs and preserve conversation context before a specialist takes over.",
+      "metric": "escalated",
+      "value": 0
+    },
+    {
+      "text": "Audit suppressed outreach to confirm that opt-outs and frequency limits remain effective.",
+      "metric": "followups_suppressed",
+      "value": 0
+    }
+  ],
+  "generation_mode": "deterministic metrics fallback",
+  "delivered_to": "In-app manager inbox",
+  "created_at": "2026-12-14T10:38:34.813Z"
+}

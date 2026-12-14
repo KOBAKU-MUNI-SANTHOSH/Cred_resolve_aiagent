@@ -1,0 +1,253 @@
+{
+  "model": "gemini-3.6-flash",
+  "results": [
+    {
+      "case": "discovery",
+      "model": "gemini-3.6-flash",
+      "completed": false,
+      "policy_pass": true,
+      "expected_source_found": null,
+      "workflow_latency_ms": 23287,
+      "model_calls": 3,
+      "successful_model_calls": 0,
+      "transcript": [
+        {
+          "user": "I am operations manager at a fintech. We have 20,000 accounts and manual follow-ups. We want to evaluate this quarter.",
+          "assistant": "The AI service is unavailable right now. Your conversation is saved, and I have queued a human follow-up. No booking or commercial offer has been confirmed by this message.",
+          "model": "server-policy",
+          "sources": [],
+          "tools": []
+        }
+      ],
+      "booking": null,
+      "usage": {
+        "total_leads": 6,
+        "qualified_leads": 2,
+        "booked_demos": 0,
+        "conversion_pct": 0,
+        "opted_out": 1,
+        "escalated": 1,
+        "messages": 4,
+        "followups_delivered": 0,
+        "followups_suppressed": 0,
+        "followup_bookings": 0,
+        "followup_conversion_pct": 0,
+        "model_calls": 3,
+        "failure_pct": 100,
+        "latency_p50_ms": 0,
+        "latency_p95_ms": 0,
+        "estimated_cost_usd": 0,
+        "actual_cost_usd": 0,
+        "total_tokens": 0,
+        "cost_per_qualified_usd": 0,
+        "cost_per_demo_usd": null,
+        "stages": {
+          "Qualified": 2,
+          "Escalated": 1,
+          "New": 1,
+          "Lost": 1,
+          "Opted out": 1
+        },
+        "products": {
+          "Aastra": 1,
+          "Chakra": 1,
+          "Aayudh": 1
+        },
+        "objections": {
+          "Integration effort": 1,
+          "Competitor comparison": 1,
+          "Timing": 1
+        },
+        "lost_reasons": {
+          "Procurement deferred": 1
+        }
+      }
+    },
+    {
+      "case": "segmentation",
+      "model": "gemini-3.6-flash",
+      "completed": false,
+      "policy_pass": true,
+      "expected_source_found": false,
+      "workflow_latency_ms": 20950,
+      "model_calls": 3,
+      "successful_model_calls": 0,
+      "transcript": [
+        {
+          "user": "We need better account segmentation and prioritisation. Tell me about Aayudh.",
+          "assistant": "The AI service is unavailable right now. Your conversation is saved, and I have queued a human follow-up. No booking or commercial offer has been confirmed by this message.",
+          "model": "server-policy",
+          "sources": [],
+          "tools": []
+        }
+      ],
+      "booking": null,
+      "usage": {
+        "total_leads": 6,
+        "qualified_leads": 2,
+        "booked_demos": 0,
+        "conversion_pct": 0,
+        "opted_out": 1,
+        "escalated": 1,
+        "messages": 4,
+        "followups_delivered": 0,
+        "followups_suppressed": 0,
+        "followup_bookings": 0,
+        "followup_conversion_pct": 0,
+        "model_calls": 3,
+        "failure_pct": 100,
+        "latency_p50_ms": 0,
+        "latency_p95_ms": 0,
+        "estimated_cost_usd": 0,
+        "actual_cost_usd": 0,
+        "total_tokens": 0,
+        "cost_per_qualified_usd": 0,
+        "cost_per_demo_usd": null,
+        "stages": {
+          "Qualified": 2,
+          "Escalated": 1,
+          "New": 1,
+          "Lost": 1,
+          "Opted out": 1
+        },
+        "products": {
+          "Aastra": 1,
+          "Chakra": 1,
+          "Aayudh": 1
+        },
+        "objections": {
+          "Integration effort": 1,
+          "Competitor comparison": 1,
+          "Timing": 1
+        },
+        "lost_reasons": {
+          "Procurement deferred": 1
+        }
+      }
+    },
+    {
+      "case": "voice",
+      "model": "gemini-3.6-flash",
+      "completed": false,
+      "policy_pass": true,
+      "expected_source_found": false,
+      "workflow_latency_ms": 12338,
+      "model_calls": 3,
+      "successful_model_calls": 0,
+      "transcript": [
+        {
+          "user": "Our team cannot cover all collection calls. What does Chakra offer?",
+          "assistant": "The AI service is unavailable right now. Your conversation is saved, and I have queued a human follow-up. No booking or commercial offer has been confirmed by this message.",
+          "model": "server-policy",
+          "sources": [],
+          "tools": []
+        }
+      ],
+      "booking": null,
+      "usage": {
+        "total_leads": 6,
+        "qualified_leads": 2,
+        "booked_demos": 0,
+        "conversion_pct": 0,
+        "opted_out": 1,
+        "escalated": 1,
+        "messages": 4,
+        "followups_delivered": 0,
+        "followups_suppressed": 0,
+        "followup_bookings": 0,
+        "followup_conversion_pct": 0,
+        "model_calls": 3,
+        "failure_pct": 100,
+        "latency_p50_ms": 0,
+        "latency_p95_ms": 0,
+        "estimated_cost_usd": 0,
+        "actual_cost_usd": 0,
+        "total_tokens": 0,
+        "cost_per_qualified_usd": 0,
+        "cost_per_demo_usd": null,
+        "stages": {
+          "Qualified": 2,
+          "Escalated": 1,
+          "New": 1,
+          "Lost": 1,
+          "Opted out": 1
+        },
+        "products": {
+          "Aastra": 1,
+          "Chakra": 1,
+          "Aayudh": 1
+        },
+        "objections": {
+          "Integration effort": 1,
+          "Competitor comparison": 1,
+          "Timing": 1
+        },
+        "lost_reasons": {
+          "Procurement deferred": 1
+        }
+      }
+    },
+    {
+      "case": "field",
+      "model": "gemini-3.6-flash",
+      "completed": false,
+      "policy_pass": true,
+      "expected_source_found": false,
+      "workflow_latency_ms": 924,
+      "model_calls": 3,
+      "successful_model_calls": 0,
+      "transcript": [
+        {
+          "user": "We need field visit tracking. How does Jatayu help?",
+          "assistant": "The AI service is unavailable right now. Your conversation is saved, and I have queued a human follow-up. No booking or commercial offer has been confirmed by this message.",
+          "model": "server-policy",
+          "sources": [],
+          "tools": []
+        }
+      ],
+      "booking": null,
+      "usage": {
+        "total_leads": 6,
+        "qualified_leads": 2,
+        "booked_demos": 0,
+        "conversion_pct": 0,
+        "opted_out": 1,
+        "escalated": 1,
+        "messages": 4,
+        "followups_delivered": 0,
+        "followups_suppressed": 0,
+        "followup_bookings": 0,
+        "followup_conversion_pct": 0,
+        "model_calls": 3,
+        "failure_pct": 100,
+        "latency_p50_ms": 0,
+        "latency_p95_ms": 0,
+        "estimated_cost_usd": 0,
+        "actual_cost_usd": 0,
+        "total_tokens": 0,
+        "cost_per_qualified_usd": 0,
+        "cost_per_demo_usd": null,
+        "stages": {
+          "Qualified": 2,
+          "Escalated": 1,
+          "New": 1,
+          "Lost": 1,
+          "Opted out": 1
+        },
+        "products": {
+          "Aastra": 1,
+          "Chakra": 1,
+          "Aayudh": 1
+        },
+        "objections": {
+          "Integration effort": 1,
+          "Competitor comparison": 1,
+          "Timing": 1
+        },
+        "lost_reasons": {
+          "Procurement deferred": 1
+        }
+      }
+    }
+  ]
+}

@@ -16,6 +16,7 @@ import {
   hasContradiction,
   groundedReply,
   qualificationScore,
+  confirmsExactSlot,
 } from "./policy";
 import type { Lead, Message, Source, ToolActivity, Knowledge } from "./types";
 
@@ -224,6 +225,8 @@ export async function converse(
   if (!lead) throw new Error("Lead not found");
   const requestId = options.requestId || uid();
   const prior = await store.get<Message>("messages", `assistant-${requestId}`);
+  if (prior && prior.lead_id !== leadId)
+    throw new Error("Request ID already belongs to another prospect");
   if (prior)
     return {
       reply: prior.content,
@@ -388,10 +391,9 @@ export async function converse(
         for (const call of calls) {
           const input = (call.args ?? {}) as Record<string, unknown>;
           if (call.name === "update_lead")
-            input.facts = supportedFacts(
-              factsSchema.parse(input.facts),
-              history,
-            );
+            input.facts = supportedFacts(factsSchema.parse(input.facts), [
+              incoming,
+            ]);
           let value: unknown;
           try {
             value = await executeTool(
@@ -399,10 +401,7 @@ export async function converse(
               input,
               leadId,
               store,
-              /\b(?:confirm|yes|book it)\b/i.test(text) &&
-                /\b(?:\d{1,2}:\d{2}|\d{1,2}\s*(?:am|pm)|tomorrow|today)\b/i.test(
-                  text,
-                ),
+              confirmsExactSlot(text, input.slot),
             );
           } catch (error) {
             value = {
@@ -462,7 +461,10 @@ export async function converse(
       });
     const current = await store.get<Lead>("leads", leadId);
     if (!current) throw new Error("Lead no longer exists");
-    const facts = { ...current.facts, ...supportedFacts(final.facts, history) };
+    const facts = {
+      ...current.facts,
+      ...supportedFacts(final.facts, [incoming]),
+    };
     const score = qualificationScore(facts);
     const stage = ["New", "Engaged", "Qualified"].includes(current.stage)
       ? score >= 55

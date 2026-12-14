@@ -1,5 +1,39 @@
 import type { Lead } from "./types";
 export const STOP_STAGES = ["Opted out", "Lost", "Escalated", "Demo booked"];
+export function confirmsExactSlot(
+  text: string,
+  slot: unknown,
+  now = new Date(),
+) {
+  if (typeof slot !== "string" || !/\b(?:confirm|yes|book)\b/i.test(text))
+    return false;
+  const target = new Date(slot);
+  if (Number.isNaN(target.getTime())) return false;
+  if (text.includes(target.toISOString())) return true;
+  const local = new Date(target.getTime() + 19800000);
+  const today = new Date(now.getTime() + 19800000);
+  const date = local.toISOString().slice(0, 10);
+  const tomorrow = new Date(today.getTime() + 86400000)
+    .toISOString()
+    .slice(0, 10);
+  const dateMatches =
+    text.includes(date) ||
+    (/\btomorrow\b/i.test(text) && date === tomorrow) ||
+    (/\btoday\b/i.test(text) && date === today.toISOString().slice(0, 10));
+  if (!dateMatches) return false;
+  const times = [
+    ...text.matchAll(
+      /\b(\d{1,2})(?::([0-5]\d))?\s*(am|pm)\b|\b([01]?\d|2[0-3]):([0-5]\d)\b/gi,
+    ),
+  ];
+  return times.some((match) => {
+    const hour = match[3]
+      ? (Number(match[1]) % 12) + (match[3].toLowerCase() === "pm" ? 12 : 0)
+      : Number(match[4]);
+    const minute = Number(match[2] || match[5] || 0);
+    return hour === local.getUTCHours() && minute === local.getUTCMinutes();
+  });
+}
 export function detectsOptOut(text: string) {
   return (
     (/^\s*(?:please\s+)?stop(?:\s+(?:now|immediately))?[\s.!]*$/i.test(text) ||
